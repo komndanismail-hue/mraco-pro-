@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طلب حذف الحساب – مراكو برو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal:#0E3A40;
+    --mint:#3FBFBF;
+    --mint-soft:#57CFC9;
+    --coral:#E1483E;
+    --leaf:#7FCB5C;
+    --paper:#F2F7F6;
+    --ink:#12262A;
+    --muted:#5B7276;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Cairo',system-ui,'Segoe UI',Tahoma,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.9;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px 64px}
+
+  header{
+    background:var(--teal);
+    color:#fff;
+    padding:44px 20px 40px;
+    border-bottom:6px solid var(--mint);
+  }
+  header .wrap{padding-bottom:0}
+  .brand{
+    display:inline-block;
+    font-size:.8rem;
+    letter-spacing:.14em;
+    color:var(--mint-soft);
+    border:1px solid rgba(87,207,201,.45);
+    border-radius:999px;
+    padding:4px 14px;
+    margin-bottom:18px;
+  }
+  h1{font-size:1.85rem;font-weight:800;line-height:1.5}
+  header p{color:#C6DDDE;margin-top:10px;font-size:1rem}
+
+  main{margin-top:-22px}
+  .card{
+    background:#fff;
+    border-radius:18px;
+    padding:26px 24px;
+    margin-bottom:20px;
+    box-shadow:0 4px 22px rgba(14,58,64,.08);
+  }
+  h2{
+    font-size:1.2rem;
+    font-weight:800;
+    color:var(--teal);
+    margin-bottom:14px;
+    padding-inline-start:14px;
+    border-inline-start:5px solid var(--mint);
+  }
+  p{margin-bottom:12px}
+  .muted{color:var(--muted);font-size:.94rem}
+
+  ol.steps{list-style:none;counter-reset:s}
+  ol.steps li{
+    counter-increment:s;
+    position:relative;
+    padding-inline-start:52px;
+    margin-bottom:20px;
+  }
+  ol.steps li::before{
+    content:counter(s);
+    position:absolute;
+    inset-inline-start:0;
+    top:2px;
+    width:36px;height:36px;
+    display:grid;place-items:center;
+    background:var(--mint);
+    color:#fff;
+    font-weight:800;
+    border-radius:50%;
+  }
+  ol.steps b{display:block;color:var(--teal)}
+
+  .contact{
+    background:var(--teal);
+    border-radius:14px;
+    padding:20px;
+    color:#fff;
+    text-align:center;
+    margin-top:8px;
+  }
+  .contact a{
+    display:block;
+    color:#fff;
+    font-weight:800;
+    font-size:1.1rem;
+    text-decoration:none;
+    direction:ltr;
+    margin-top:6px;
+    word-break:break-all;
+  }
+  .contact a:hover,.contact a:focus{color:var(--mint-soft)}
+
+  ul.data{list-style:none}
+  ul.data li{
+    padding:11px 0;
+    border-bottom:1px solid #E6EFEE;
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+  }
+  ul.data li:last-child{border-bottom:0}
+  .dot{
+    flex:0 0 auto;
+    width:9px;height:9px;
+    border-radius:50%;
+    background:var(--coral);
+    margin-top:12px;
+  }
+  .dot.keep{background:var(--leaf)}
+
+  .note{
+    background:#FDF0EF;
+    border-inline-start:5px solid var(--coral);
+    border-radius:0 12px 12px 0;
+    padding:16px 18px;
+    font-size:.96rem;
+  }
+
+  footer{
+    text-align:center;
+    color:var(--muted);
+    font-size:.88rem;
+    padding-top:8px;
+  }
+  footer a{color:var(--teal)}
+
+  a:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+
+  @media(max-width:480px){
+    h1{font-size:1.5rem}
+    .card{padding:22px 18px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="brand">مراكو برو · Mraco Pro</span>
+    <h1>طلب حذف الحساب والبيانات</h1>
+    <p>تطبيق <strong>مراكو برو</strong> — من تطوير عمار إسماعيل محمد</p>
+  </div>
+</header>
+
+<div class="wrap">
+<main>
+
+  <section class="card">
+    <h2>خطوات طلب حذف حسابك</h2>
+    <p class="muted">اتبع الخطوات التالية لحذف حسابك في تطبيق مراكو برو وجميع البيانات المرتبطة به.</p>
+    <ol class="steps">
+      <li>
+        <b>أرسل طلب الحذف</b>
+        راسلنا عبر البريد الإلكتروني أو واتساب باستخدام بيانات التواصل أدناه.
+      </li>
+      <li>
+        <b>اكتب في الرسالة</b>
+        كلمة «حذف حساب» + رقم الهاتف المسجَّل في التطبيق.
+      </li>
+      <li>
+        <b>تأكيد الهوية</b>
+        نرسل لك رمز تحقق على نفس الرقم للتأكد من أن الطلب صادر منك.
+      </li>
+      <li>
+        <b>تنفيذ الحذف</b>
+        يتم حذف الحساب وبياناته خلال مدة أقصاها <strong>30 يومًا</strong> من تأكيد الطلب، ونرسل لك إشعارًا عند اكتمال العملية.
+      </li>
+    </ol>
+
+    <div class="contact">
+      <div>للتواصل وإرسال الطلب</div>
+      <a href="mailto:Komndanismail@gmail.com">Komndanismail@gmail.com</a>
+      <a href="https://wa.me/201555683844">واتساب: +20 155 568 3844</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>البيانات التي يتم حذفها</h2>
+    <ul class="data">
+      <li><span class="dot"></span><span>الاسم ورقم الهاتف المستخدَم في تسجيل الدخول</span></li>
+      <li><span class="dot"></span><span>حساب الصيدلي وصلاحيات الوصول للوحة التحكم (إن وُجد)</span></li>
+      <li><span class="dot"></span><span>سجل الطلبات والسلة المحفوظة</span></li>
+      <li><span class="dot"></span><span>الموقع الجغرافي المحفوظ وعنوان التوصيل</span></li>
+      <li><span class="dot"></span><span>رمز الإشعارات (Push Token) الخاص بجهازك</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>البيانات التي قد يتم الاحتفاظ بها</h2>
+    <ul class="data">
+      <li><span class="dot keep"></span><span>سجلات المعاملات المطلوبة قانونيًا لأغراض محاسبية، ويتم الاحتفاظ بها <strong>مجهولة الهوية</strong> (بدون اسم أو رقم هاتف) لمدة تصل إلى <strong>سنة واحدة</strong>.</span></li>
+      <li><span class="dot keep"></span><span>سجلات تقنية مجهولة الهوية تُستخدم لتحسين أداء التطبيق ولا يمكن ربطها بك.</span></li>
+    </ul>
+    <div class="note">
+      حذف الحساب إجراء نهائي ولا يمكن التراجع عنه. بعد اكتمال الحذف لن تتمكن من استرجاع سجل طلباتك، ويمكنك إنشاء حساب جديد في أي وقت.
+    </div>
+  </section>
+
+  <footer>
+    <p>آخر تحديث: أغسطس 2026</p>
+    <p><a href="privacy.html">سياسة الخصوصية</a> · <a href="index.html">العودة إلى التطبيق</a></p>
+  </footer>
+
+</main>
+</div>
+
+</body>
+</html>
