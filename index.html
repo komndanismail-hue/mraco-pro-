@@ -6,8 +6,8 @@
 <title>مراكو برو — Mraco Pro | أقرب صيدلية فيها دواك</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0E7A5F">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192-1.png">
+<link rel="apple-touch-icon" href="icon-192-1.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -161,6 +161,18 @@ async function sb(path, options = {}) {
   return withTimeout(req, 25000);
 }
 const sbGet = (p) => sb(p);
+const rpc = (fn, args) => sb("rpc/" + fn, { method: "POST", body: JSON.stringify(args) });
+function clientToken() {
+  let t = null;
+  try { t = localStorage.getItem("mraco-token"); } catch (e) {}
+  if (!/^[a-f0-9]{48}$/.test(t || "")) {
+    t = Array.from(crypto.getRandomValues(new Uint8Array(24)), (b) => b.toString(16).padStart(2, "0")).join("");
+    try { localStorage.setItem("mraco-token", t); } catch (e) {}
+  }
+  return (window.__tok = window.__tok || t);
+}
+const safeImg = (s) => /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(s || "");
+const pharmAuth = () => ({ p_id: pharmProfile.pharmacyId, p_code: pharmProfile.code });
 const sbPost = (table, body, prefer = "return=minimal") =>
   sb(table, { method: "POST", headers: { Prefer: prefer }, body: JSON.stringify(body) });
 const sbPatch = (p, body) =>
@@ -172,588 +184,11 @@ const mapReq = (r) => ({ rid: r.id, pharmacyId: r.pharmacy_id, drug: r.drug, not
 
 // ═══════════════ البيانات الأولية (تُرفع للسحابة من لوحة الإدارة أول مرة) ═══════════════
 const SEED_PHARMACIES = [
- {
-  "id": "p1",
-  "name": "صيدلية يونيفورم",
-  "phone": "0901744008",
-  "wa": "249901744008",
-  "lat": 15.553338,
-  "lng": 32.538453,
-  "area": "الخرطوم",
-  "map": "https://maps.app.goo.gl/KS2Y9G65xZcPcTei8"
- },
- {
-  "id": "p2",
-  "name": "صيدلية عزلة الطبية",
-  "phone": "0116359456",
-  "wa": "249116359456",
-  "lat": 15.538713,
-  "lng": 32.525578,
-  "area": "جبرة",
-  "map": "https://maps.app.goo.gl/XLBK2yMzFmgghW9c8"
- },
- {
-  "id": "p3",
-  "name": "صيدلية أوليف",
-  "phone": "0912329765",
-  "wa": "249912329765",
-  "lat": 15.571438,
-  "lng": 32.543187,
-  "area": "",
-  "map": "https://maps.app.goo.gl/nDcG8FGfRJU13xiu8"
- },
- {
-  "id": "p4",
-  "name": "صيدلية د. أحمد عثمان",
-  "phone": "0917870215",
-  "wa": "249917870215",
-  "lat": 15.544438,
-  "lng": 32.540312,
-  "area": "",
-  "map": "https://maps.app.goo.gl/3rkic7jYZyKR7t3Q9"
- },
- {
-  "id": "p5",
-  "name": "صيدلية زون 117",
-  "phone": "0924958664",
-  "wa": "249924958664",
-  "lat": null,
-  "lng": null,
-  "area": "الرياض - شارع 117",
-  "map": "https://maps.app.goo.gl/Mmt8GRps5aeEaNvZ8"
- },
- {
-  "id": "p6",
-  "name": "صيدلية أبو خالد",
-  "phone": "0122309827",
-  "wa": "249122309827",
-  "lat": 15.565188,
-  "lng": 32.546062,
-  "area": "",
-  "map": "https://maps.app.goo.gl/MqvqwmMrFt4P9YE16"
- },
- {
-  "id": "p7",
-  "name": "صيدلية أسيد",
-  "phone": "096168868",
-  "wa": "",
-  "lat": null,
-  "lng": null,
-  "area": "",
-  "map": ""
- },
- {
-  "id": "p8",
-  "name": "صيدلية الأثير",
-  "phone": "0912801554",
-  "wa": "249912801554",
-  "lat": 15.538187,
-  "lng": 32.551187,
-  "area": "",
-  "map": "https://maps.app.goo.gl/gDi2PejqPv6V5zRTA"
- },
- {
-  "id": "p9",
-  "name": "صيدلية الأحلام",
-  "phone": "0912355463",
-  "wa": "249912355463",
-  "lat": 15.548063,
-  "lng": 32.528063,
-  "area": "",
-  "map": "https://maps.app.goo.gl/ZvZnxya5e3HYuxwb8"
- },
- {
-  "id": "p10",
-  "name": "صيدلية الإدريسي",
-  "phone": "0912207009",
-  "wa": "249912207009",
-  "lat": null,
-  "lng": null,
-  "area": "",
-  "map": ""
- },
- {
-  "id": "p11", "hidden": true,
-  "name": "صيدلية التويم",
-  "phone": "09121224236",
-  "wa": "",
-  "lat": 15.697938,
-  "lng": 32.522937,
-  "area": "بحري",
-  "map": "https://maps.app.goo.gl/uYUyRAVXMyXYwbii9"
- },
- {
-  "id": "p12", "hidden": true,
-  "name": "صيدلية الراشدين",
-  "phone": "0925435080",
-  "wa": "",
-  "lat": 15.476938,
-  "lng": 32.533312,
-  "area": "",
-  "map": "https://maps.app.goo.gl/2issAqHG6bCDjQCZ6"
- },
- {
-  "id": "p13",
-  "name": "صيدلية السامراب",
-  "phone": "0912862671",
-  "wa": "249912862671",
-  "lat": 15.700687,
-  "lng": 32.521438,
-  "area": "السامراب - بحري",
-  "map": "https://maps.app.goo.gl/VpkVY2U1tjXn9cRp8"
- },
- {
-  "id": "p14", "hidden": true,
-  "name": "صيدلية السلمة",
-  "phone": "0923046447",
-  "wa": "",
-  "lat": 15.448438,
-  "lng": 32.544062,
-  "area": "",
-  "map": "https://maps.app.goo.gl/JsSFDMccegKQ6QZLA"
- },
- {
-  "id": "p15",
-  "name": "صيدلية السديس",
-  "phone": "0993287586",
-  "wa": "249993287586",
-  "lat": 15.522563,
-  "lng": 32.554562,
-  "area": "",
-  "map": "https://maps.app.goo.gl/Xeht7w66sQ6m3PXY7"
- },
- {
-  "id": "p16",
-  "name": "صيدلية السيدة نعمة",
-  "phone": "0128444063",
-  "wa": "249128444063",
-  "lat": 15.558563,
-  "lng": 32.551187,
-  "area": "",
-  "map": "https://maps.app.goo.gl/zaKterNKVLYLYUhWA"
- },
- {
-  "id": "p17",
-  "name": "صيدلية السيسي",
-  "phone": "0912304697",
-  "wa": "249912304697",
-  "lat": 15.652238,
-  "lng": 32.612953,
-  "area": "بحري",
-  "map": "https://maps.app.goo.gl/RKFn5G35DQRLTXF28"
- },
- {
-  "id": "p18", "hidden": true,
-  "name": "صيدلية الشرقي",
-  "phone": "0919999595",
-  "wa": "",
-  "lat": 15.550938,
-  "lng": 32.600563,
-  "area": "شرق النيل",
-  "map": "https://maps.app.goo.gl/b7LSCGxhidzT8RUJ9"
- },
- {
-  "id": "p19",
-  "name": "صيدلية العشرة",
-  "phone": "0906271457",
-  "wa": "249906271457",
-  "lat": 15.493063,
-  "lng": 32.565312,
-  "area": "",
-  "map": "https://maps.app.goo.gl/CPphLJ6ktx7fczyU6"
- },
- {
-  "id": "p20", "hidden": true,
-  "name": "صيدلية الفاروق",
-  "phone": "0922578378",
-  "wa": "",
-  "lat": 15.509938,
-  "lng": 32.615063,
-  "area": "",
-  "map": "https://maps.app.goo.gl/ubmSW5QVAN1nfoUt7"
- },
- {
-  "id": "p21", "hidden": true,
-  "name": "صيدلية الفاروق 2",
-  "phone": "0914449254",
-  "wa": "",
-  "lat": 15.520312,
-  "lng": 32.604187,
-  "area": "",
-  "map": "https://maps.app.goo.gl/htZ4u7Gzj7MxFzdS6"
- },
- {
-  "id": "p22",
-  "name": "صيدلية الفريق",
-  "phone": "0912587705",
-  "wa": "249912587705",
-  "lat": 15.598187,
-  "lng": 32.511937,
-  "area": "",
-  "map": "https://maps.app.goo.gl/v6jQ2ULgrJvSnMhE6"
- },
- {
-  "id": "p23", "hidden": true,
-  "name": "صيدلية الكناري",
-  "phone": "0904078660",
-  "wa": "",
-  "lat": 15.532187,
-  "lng": 32.536062,
-  "area": "",
-  "map": "https://maps.app.goo.gl/h1KNttsWPG93fyci7"
- },
- {
-  "id": "p24", "hidden": true,
-  "name": "صيدلية المالديف",
-  "phone": "0917338346",
-  "wa": "",
-  "lat": 15.551938,
-  "lng": 32.555937,
-  "area": "",
-  "map": "https://maps.app.goo.gl/3rDeb82kcNMCMLdq9"
- },
- {
-  "id": "p25", "hidden": true,
-  "name": "صيدلية المتطورة",
-  "phone": "0913531731",
-  "wa": "",
-  "lat": 15.510813,
-  "lng": 32.549687,
-  "area": "",
-  "map": "https://maps.app.goo.gl/pRR9ur5v6GkYmH5bA"
- },
- {
-  "id": "p26",
-  "name": "صيدلية النخبة",
-  "phone": "0915533330",
-  "wa": "249915533330",
-  "lat": 15.570188,
-  "lng": 32.536312,
-  "area": "",
-  "map": "https://maps.app.goo.gl/VsArj2BzMBJKte4VA"
- },
- {
-  "id": "p27",
-  "name": "صيدلية أواصر",
-  "phone": "0126425808",
-  "wa": "249126425808",
-  "lat": 15.488187,
-  "lng": 32.544812,
-  "area": "",
-  "map": "https://maps.app.goo.gl/ZYNN5wsC3VATQQH1A"
- },
- {
-  "id": "p28",
-  "name": "صيدلية All in One",
-  "phone": "0911313699",
-  "wa": "249911313699",
-  "lat": null,
-  "lng": null,
-  "area": "شارع عبيد ختم",
-  "map": "https://maps.app.goo.gl/o3ywFYFW4niuEnei9"
- },
- {
-  "id": "p29",
-  "name": "صيدلية بايونير",
-  "phone": "0919398174",
-  "wa": "249919398174",
-  "lat": 15.529188,
-  "lng": 32.563312,
-  "area": "",
-  "map": "https://maps.app.goo.gl/fpkcathZt4RWL8Df9"
- },
- {
-  "id": "p30",
-  "name": "صيدلية برانكو",
-  "phone": "0909866939",
-  "wa": "249909866939",
-  "lat": 15.562438,
-  "lng": 32.520437,
-  "area": "",
-  "map": "https://maps.app.goo.gl/pVQzEYBga2wyp5Ch6"
- },
- {
-  "id": "p31",
-  "name": "صيدلية بلادي",
-  "phone": "0919509067",
-  "wa": "249919509067",
-  "lat": 15.517563,
-  "lng": 32.624063,
-  "area": "",
-  "map": "https://maps.app.goo.gl/5hTCSUfY14Rib2PZ8"
- },
- {
-  "id": "p32",
-  "name": "صيدلية ابن اليمان",
-  "phone": "0912935798",
-  "wa": "249912935798",
-  "lat": 15.546437,
-  "lng": 32.521687,
-  "area": "",
-  "map": "https://maps.app.goo.gl/BQghqYgXAUy3UjhRA"
- },
- {
-  "id": "p33",
-  "name": "صيدلية بيتنا",
-  "phone": "0123858998",
-  "wa": "249123858998",
-  "lat": 15.467187,
-  "lng": 32.542437,
-  "area": "",
-  "map": "https://maps.app.goo.gl/Jr27ZAMSbYHqqkkAA"
- },
- {
-  "id": "p34",
-  "name": "صيدلية جبرة الحديثة",
-  "phone": "0129313272",
-  "wa": "249129313272",
-  "lat": 15.536062,
-  "lng": 32.518187,
-  "area": "جبرة",
-  "map": "https://maps.app.goo.gl/1kbuMJJv8PZUnRZv5"
- },
- {
-  "id": "p35",
-  "name": "صيدلية د. سلمى",
-  "phone": "0114507175",
-  "wa": "249114507175",
-  "lat": 15.534438,
-  "lng": 32.530563,
-  "area": "",
-  "map": "https://maps.app.goo.gl/SShHzoswc1d6FVxA8"
- },
- {
-  "id": "p36",
-  "name": "صيدلية دار المفتي",
-  "phone": "0912460084",
-  "wa": "249912460084",
-  "lat": 15.550813,
-  "lng": 32.529563,
-  "area": "",
-  "map": "https://maps.app.goo.gl/WHXgb6GLXy8PqSUv7"
- },
- {
-  "id": "p37",
-  "name": "صيدلية ديدي",
-  "phone": "0912493203",
-  "wa": "249912493203",
-  "lat": 15.520563,
-  "lng": 32.567687,
-  "area": "",
-  "map": "https://maps.app.goo.gl/6Vsnfp2PmdRMLvd36"
- },
- {
-  "id": "p38",
-  "name": "صيدلية روسلين",
-  "phone": "0917775113",
-  "wa": "249917775113",
-  "lat": 15.576063,
-  "lng": 32.549812,
-  "area": "",
-  "map": "https://maps.app.goo.gl/DBKkFrj85A1gbWj97"
- },
- {
-  "id": "p39",
-  "name": "صيدلية رويال",
-  "phone": "0912600028",
-  "wa": "249912600028",
-  "lat": 15.514938,
-  "lng": 32.538688,
-  "area": "",
-  "map": "https://maps.app.goo.gl/e1und6VTwcm3Upw38"
- },
- {
-  "id": "p40",
-  "name": "صيدلية رويال كير",
-  "phone": "0114644148",
-  "wa": "249114644148",
-  "lat": null,
-  "lng": null,
-  "area": "",
-  "map": ""
- },
- {
-  "id": "p41", "hidden": true,
-  "name": "صيدلية رودس",
-  "phone": "0122038098",
-  "wa": "",
-  "lat": 15.547562,
-  "lng": 32.556062,
-  "area": "",
-  "map": "https://maps.app.goo.gl/UKy4xo49nPeWruaH6"
- },
- {
-  "id": "p42",
-  "name": "صيدلية سدرة",
-  "phone": "0912164422",
-  "wa": "249912164422",
-  "lat": 15.554188,
-  "lng": 32.560687,
-  "area": "",
-  "map": "https://maps.app.goo.gl/bsiBZUxarG4cGTba6"
- },
- {
-  "id": "p43",
-  "name": "صيدلية سمارا",
-  "phone": "0911449464",
-  "wa": "249911449464",
-  "lat": 15.527063,
-  "lng": 32.613438,
-  "area": "",
-  "map": "https://maps.app.goo.gl/ptTV2aSCHQVKEPTb9"
- },
- {
-  "id": "p44", "hidden": true,
-  "name": "صيدلية سند",
-  "phone": "0915490669",
-  "wa": "",
-  "lat": 15.497812,
-  "lng": 32.533938,
-  "area": "",
-  "map": "https://maps.app.goo.gl/XmbAzo2tkVqM7uuq8"
- },
- {
-  "id": "p45",
-  "name": "صيدلية سوبر كير",
-  "phone": "0123068660",
-  "wa": "249123068660",
-  "lat": 15.521812,
-  "lng": 32.549812,
-  "area": "",
-  "map": "https://maps.app.goo.gl/fJEgpgfmCX7r5A5c6"
- },
- {
-  "id": "p46",
-  "name": "صيدلية شارع جوبا",
-  "phone": "0912390756",
-  "wa": "249912390756",
-  "lat": 15.483313,
-  "lng": 32.551312,
-  "area": "",
-  "map": "https://maps.app.goo.gl/HcFFNgcPs7yWbbcV7"
- },
- {
-  "id": "p47",
-  "name": "صيدلية شلال",
-  "phone": "0996772261",
-  "wa": "249996772261",
-  "lat": 15.569688,
-  "lng": 32.530313,
-  "area": "",
-  "map": "https://maps.app.goo.gl/ANxtQx2aMAh3xfMD8"
- },
- {
-  "id": "p48",
-  "name": "صيدلية لورين",
-  "phone": "0927097507",
-  "wa": "249927097507",
-  "lat": 15.511563,
-  "lng": 32.556687,
-  "area": "",
-  "map": "https://maps.app.goo.gl/hnp4ph1nKG5rcXwN9"
- },
- {
-  "id": "p49",
-  "name": "صيدلية ولي العهد",
-  "phone": "0123447480",
-  "wa": "249123447480",
-  "lat": 15.593188,
-  "lng": 32.524437,
-  "area": "",
-  "map": "https://maps.app.goo.gl/j5ewFFLuebmmnzWz7"
- },
- {
-  "id": "p50",
-  "name": "صيدلية يونيفورم (فرع 2)",
-  "phone": "0901744008",
-  "wa": "249901744008",
-  "lat": 15.541187,
-  "lng": 32.597687,
-  "area": "",
-  "map": "https://maps.app.goo.gl/W2BTCcxxg2NWRMNx7"
- },
- {
-  "id": "p51",
-  "name": "صيدلية Corna",
-  "phone": "0118514133",
-  "wa": "249118514133",
-  "lat": 15.529438,
-  "lng": 32.543312,
-  "area": "",
-  "map": "https://maps.app.goo.gl/vAnzMxDqQ9YDdDoP6"
- },
- {
-  "id": "p52",
-  "name": "صيدلية وهبة",
-  "phone": "0127931541",
-  "wa": "249127931541",
-  "lat": null,
-  "lng": null,
-  "area": "الرابط المرسل يعود لصيدلية Corna",
-  "map": ""
- },
- {
-  "id": "p53", "hidden": true,
-  "name": "صيدلية مقرسم",
-  "phone": "0115435780",
-  "wa": "",
-  "lat": 15.555688,
-  "lng": 32.534812,
-  "area": "",
-  "map": "https://maps.app.goo.gl/wpe4KJp8QQ3jfupW8"
- },
- {
-  "id": "p54",
-  "name": "صيدلية مضوي",
-  "phone": "0960047999",
-  "wa": "249960047999",
-  "lat": 15.502438,
-  "lng": 32.571188,
-  "area": "",
-  "map": "https://maps.app.goo.gl/VMdTv7ZCYbkzZj5o8"
- },
- {
-  "id": "p55",
-  "name": "صيدلية د. نهى عابدين — أبو آدم شارع شرق",
-  "phone": "0901236199",
-  "wa": "249901236199",
-  "lat": 15.491363,
-  "lng": 32.498172,
-  "area": "أبو آدم",
-  "map": "https://maps.app.goo.gl/4yn4zLjTwkxFf5zS8"
- },
- {
-  "id": "p56",
-  "name": "صيدلية أمال العافية — د. حسن",
-  "phone": "0128589059",
-  "wa": "249128589059",
-  "lat": 15.704262,
-  "lng": 32.485922,
-  "area": "أم درمان",
-  "map": "https://maps.app.goo.gl/79DL3zeBJB86VAZo6"
- },
- {
-  "id": "p57",
-  "name": "صيدلية الحارثي 3 — د. مصطفى",
-  "phone": "0906715467",
-  "wa": "249906715467",
-  "lat": 15.646037,
-  "lng": 32.491922,
-  "area": "أم درمان - البوابة",
-  "map": "https://maps.app.goo.gl/6VWL5g474fkxFUWG7"
- },
- {
-  "id": "p58",
-  "has_delivery": true,
-  "name": "صيدلية 41 Pharmacy — د. ميهاد",
-  "phone": "0918304000",
-  "wa": "249918304000",
-  "lat": 15.566786,
-  "lng": 32.544130,
-  "area": "الخرطوم — وسط",
-  "map": "https://maps.app.goo.gl/LU24LsCy4dz35fX97"
- }
+  { id: "p58", name: "صيدلية 41 Pharmacy — د. ميهاد", lat: 15.566786, lng: 32.544130, area: "الخرطوم — وسط", map: "https://maps.app.goo.gl/LU24LsCy4dz35fX97", has_delivery: true },
+  { id: "p55", name: "صيدلية د. نهى عابدين — أبو آدم شارع شرق", lat: 15.491363, lng: 32.498172, area: "أبو آدم", map: "https://maps.app.goo.gl/4yn4zLjTwkxFf5zS8" },
 ];
+// الصيدليات النشطة فقط
+const ACTIVE_IDS = ["p58", "p55"];
 
 const AREAS = [
   { name: "العمارات", lat: 15.5636, lng: 32.5599 }, { name: "الرياض", lat: 15.5731, lng: 32.5764 },
@@ -821,21 +256,21 @@ async function enablePush() {
     const reg = await navigator.serviceWorker.ready;
     let sub = await reg.pushManager.getSubscription();
     if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToU8(VAPID_PUBLIC) });
-    await sbPost("push_subs", [{ pharmacy_id: pharmProfile.pharmacyId, sub: sub.toJSON() }], "return=minimal");
+    await rpc("pharm_subscribe_push", { ...pharmAuth(), p_sub: sub.toJSON() });
     if (btn) { btn.textContent = "✅ الإشعارات مفعّلة — هيوصلك تنبيه بكل طلب"; btn.disabled = true; }
   } catch (e) { alert("تعذّر تفعيل الإشعارات: " + (e.message || e)); }
 }
 async function subscribeClientPush() {
   try {
     if (!("serviceWorker" in navigator) || !("PushManager" in window) || !profile) return;
-    if (store.get("mraco-cpush", null) === profile.phone) return;
+    if (store.get("mraco-cpush2", null) === profile.phone) return;
     const perm = await Notification.requestPermission();
     if (perm !== "granted") return;
     const reg = await navigator.serviceWorker.ready;
     let sub = await reg.pushManager.getSubscription();
     if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToU8(VAPID_PUBLIC) });
-    await sbPost("client_push_subs", [{ client_phone: profile.phone, sub: sub.toJSON() }], "return=minimal");
-    store.set("mraco-cpush", profile.phone);
+    await rpc("client_subscribe_push", { p_token: clientToken(), p_phone: profile.phone, p_sub: sub.toJSON() });
+    store.set("mraco-cpush2", profile.phone);
   } catch (e) {}
 }
 function askNotify() {
@@ -893,9 +328,11 @@ const STATUS = {
 
 // ═══════════════ الحالة العامة ═══════════════
 let mode = "client";
+let adminCode = "";
 let ALL = [];                 // الصيدليات من السحابة
 let profile = store.get("mraco-profile", null);
 let pharmProfile = store.get("mraco-pharm", null);
+if (pharmProfile && !pharmProfile.code) pharmProfile = null;
 let customLoc = null, area = "", drug = "", note = "", address = "", photo = null, isRx = false;
 let selected = [], showAll = false, sentToast = false, deliveryOnly = false;
 let myRequests = [], incoming = [], unsubClient = null, unsubPharm = null;
@@ -912,6 +349,7 @@ async function loadPharmacies() {
     catch (e1) { rows = []; } // القراءة عبر الـ view الآمن فقط — الجدول محمي بـ RLS
     if (rows && rows.length > 0) {
       ALL = rows.map((r) => {
+        r = { ...r, hidden: r.hidden || !ACTIVE_IDS.includes(r.id) };
         if (r.has_delivery == null) {
           const s = SEED_PHARMACIES.find((x) => x.id === r.id);
           if (s && s.has_delivery) return { ...r, has_delivery: true };
@@ -1021,7 +459,7 @@ function renderClient() {
 async function fetchClientRequests() {
   if (!profile) return;
   try {
-    const rows = await sbGet("requests?select=id,pharmacy_id,drug,note,address,area,is_rx,status,price,date,time&client_phone=eq." + encodeURIComponent(profile.phone) + "&order=created.desc&limit=15");
+    const rows = await rpc("client_list_requests", { p_token: clientToken() });
     myRequests = rows.map(mapReq);
   } catch (e) { return; }
   myRequests.forEach((r) => {
@@ -1075,7 +513,7 @@ function toggleBasket() {
 async function clientConfirm(rid, st) {
   if (st === "declined" && !confirm("متأكد من إلغاء الطلب؟")) return;
   try {
-    await sbPatch("requests?id=eq." + rid, { status: st });
+    if ((await rpc("client_set_status", { p_token: clientToken(), p_rid: rid, p_status: st })) !== true) throw new Error("تغيرت حالة الطلب، أعد المحاولة");
     fetchClientRequests();
     if (st === "confirmed") alert("✅ تم تأكيد طلبك! الصيدلية استلمت التأكيد وستجهز الدواء.");
   } catch (e) { alert("تعذّر التحديث: " + (e.message || e)); }
@@ -1153,7 +591,7 @@ async function sendRequest(pid) {
       client_name: profile.name, client_phone: profile.phone,
       status: "pending", date: today(), time: nowTime(),
     }));
-    await sbPost("requests", rows);
+    for (const row of rows) await rpc("client_create_request", { p_token: clientToken(), p: row });
     targets.forEach((tid) => { if (!sentTo.includes(tid)) sentTo.push(tid); });
     subscribeClientPush();
     selected = []; photo = null; isRx = false; sentToast = true;
@@ -1170,11 +608,11 @@ function renderPharm() {
         <h2>تسجيل الصيدلية 💊</h2>
         <label>اختر صيدليتك من القائمة</label>
         <select id="claim"><option value="">— ابحث عن صيدليتك —</option>
-          ${ALL.map((p) => `<option value="${p.id}">${esc(p.name)}${p.area ? " — " + esc(p.area) : ""}</option>`).join("")}
+          ${ALL.filter((p) => !p.hidden).map((p) => `<option value="${esc(p.id)}">${esc(p.name)}${p.area ? " — " + esc(p.area) : ""}</option>`).join("")}
         </select>
         <label>اسم المسؤول</label><input id="pn" placeholder="اسم الصيدلي / المالك">
-        <label>رقم هاتف الصيدلية (للتحقق)</label><input id="pp" placeholder="09XXXXXXXX" inputmode="tel">
-        <div class="hint" style="text-align:right;margin:0 0 10px">🔒 يجب أن يطابق الرقم المسجّل لدينا لهذه الصيدلية</div>
+        <label>رمز الصيدلية السري</label><input id="pp" placeholder="الرمز من إدارة مراكو" autocomplete="off" autocapitalize="characters" dir="ltr">
+        <div class="hint" style="text-align:right;margin:0 0 10px">🔒 اطلب الرمز من إدارة مراكو برو ولا تشاركه مع أحد</div>
         <button class="btn" onclick="claimPharm()">هذه صيدليتي — تسجيل</button>
         <div class="hint">صيدليتك غير موجودة؟ <button class="link-a" onclick="renderJoin()">قدّم طلب انضمام</button></div>
       </div>`;
@@ -1197,17 +635,17 @@ function renderPharm() {
 
 async function claimPharm() {
   const id = $("claim").value, n = $("pn").value.trim(), p = $("pp").value.trim();
-  if (!id || !n || p.length < 9) { alert("أكمل كل الحقول"); return; }
+  if (!id || !n || p.length < 8) { alert("أكمل كل الحقول"); return; }
   const btn = document.querySelector(".btn[onclick='claimPharm()']");
-  if (btn) { btn.disabled = true; btn.textContent = "⏳ جارٍ التحقق من الرقم..."; }
+  if (btn) { btn.disabled = true; btn.textContent = "⏳ جارٍ التحقق من الرمز..."; }
   try {
-    const ok = await sb("rpc/claim_pharmacy", { method: "POST", body: JSON.stringify({ p_id: id, p_phone: p }) });
+    const ok = await rpc("pharm_login", { p_id: id, p_code: p });
     if (ok !== true) {
-      alert("⛔ الرقم لا يطابق الرقم المسجل لهذه الصيدلية.\n\nللتحقق أو تحديث رقمك تواصل مع إدارة مراكو برو.");
+      alert("⛔ الرمز غير صحيح لهذه الصيدلية.\n\nتواصل مع إدارة مراكو برو.");
       if (btn) { btn.disabled = false; btn.textContent = "هذه صيدليتي — تسجيل"; }
       return;
     }
-    pharmProfile = { pharmacyId: id, name: n, phone: p };
+    pharmProfile = { pharmacyId: id, name: n, code: p };
     store.set("mraco-pharm", pharmProfile);
     askNotify();
     render();
@@ -1220,7 +658,7 @@ async function claimPharm() {
 async function fetchIncoming() {
   if (!pharmProfile) return;
   try {
-    const rows = await sbGet("requests?pharmacy_id=eq." + encodeURIComponent(pharmProfile.pharmacyId) + "&order=created.desc&limit=40");
+    const rows = await rpc("pharm_list_requests", pharmAuth());
     incoming = rows.map(mapReq);
     if (seenIncoming === null) seenIncoming = new Set(incoming.map((r) => r.rid));
     else {
@@ -1259,7 +697,7 @@ async function fetchIncoming() {
         <div class="meta">👤 ${esc(r.clientName || "عميل")} — ${esc(r.clientPhone || "")}</div>
         <div class="meta">📍 العنوان: ${esc(r.address)} (${esc(r.area)})</div>
         ${r.isRx ? `<span class="badge rx">🩺 روشتة / تأمين مرفقة</span>` : ""}
-        ${r.photo ? `<img class="thumb big" src="${r.photo}" onclick="viewImgSrc('${r.rid}')">` : ""}
+        ${safeImg(r.photo) ? `<img class="thumb big" src="${r.photo}" onclick="viewImgSrc('${r.rid}')">` : ""}
         <div class="time">وصل ${esc(r.date)} الساعة ${esc(r.time)}${r.price ? " • السعر المحدد: " + r.price + " ج" : ""}</div>
         ${r.status === "pending" ? `<div class="acts">
           <button class="ok" onclick="setStatus('${r.rid}','available')">✓ متوفر عندنا</button>
@@ -1287,7 +725,7 @@ async function setPrice(rid) {
   if (clean === "") { alert("أدخل رقماً صحيحاً"); return; }
   const n = parseFloat(clean);
   if (isNaN(n)) { alert("أدخل رقماً صحيحاً"); return; }
-  try { await sbPatch("requests?id=eq." + rid, { price: n }); fetchIncoming(); }
+  try { await rpc("pharm_update_request", { ...pharmAuth(), p_rid: rid, p_price: n }); fetchIncoming(); }
   catch (e) { alert("تعذّر الحفظ: " + (e.message || e)); }
 }
 async function setStatus(rid, status) {
@@ -1299,7 +737,7 @@ async function setStatus(rid, status) {
       if (!isNaN(n)) body.price = n;
     }
   }
-  try { await sbPatch("requests?id=eq." + rid, body); fetchIncoming(); }
+  try { await rpc("pharm_update_request", { ...pharmAuth(), p_rid: rid, p_status: body.status, p_price: body.price ?? null }); fetchIncoming(); }
   catch (e) { alert("تعذّر التحديث: " + (e.message || e)); }
 }
 
@@ -1307,15 +745,14 @@ async function endShift() {
   const t = incoming.filter((r) => r.date === today());
   try {
     const conf = t.filter((r) => ["available","delivering","confirmed"].includes(r.status)).length;
-    await sbPost("shifts", { pharmacy_id: pharmProfile.pharmacyId, date: today(), time: nowTime(),
-      total: t.length, confirmed: conf, delivered: conf });
+    await rpc("pharm_add_shift", { ...pharmAuth(), p_date: today(), p_time: nowTime(), p_total: t.length, p_confirmed: conf });
     alert("تم حفظ تقرير الشفت ✓");
     loadShifts();
   } catch (e) { alert("تعذّر الحفظ: " + (e.message || e)); }
 }
 async function loadShifts() {
   try {
-    const list = await sbGet("shifts?pharmacy_id=eq." + encodeURIComponent(pharmProfile.pharmacyId) + "&order=created.desc&limit=7");
+    const list = await rpc("pharm_list_shifts", pharmAuth());
     const el = $("shiftlist");
     if (el && list.length) el.innerHTML = `<label>تقارير الشفتات السابقة</label>` +
       list.map((s) => `<div class="shift"><span>${esc(s.date)} — ${esc(s.time)}</span><span>متوفر <b>${s.confirmed}</b> من <b>${s.total}</b> طلب</span></div>`).join("");
@@ -1339,7 +776,7 @@ async function submitJoin() {
   const n = $("jn").value.trim(), p = $("jp").value.trim();
   if (!n || p.length < 9) { alert("أكمل الاسم ورقم الهاتف"); return; }
   try {
-    await sbPost("applications", { name: n, phone: p, area: $("ja").value.trim(), link: $("jl").value.trim(), status: "pending", date: today() });
+    await rpc("submit_application", { p_name: n, p_phone: p, p_area: $("ja").value.trim(), p_link: $("jl").value.trim() });
     alert("✓ تم إرسال طلبك! ستتم مراجعته والتواصل معك.");
     go("pharm");
   } catch (e) { alert("تعذّر الإرسال: " + (e.message || e)); }
@@ -1351,25 +788,25 @@ function renderAdmin() {
   if (!adminOk) {
     v.innerHTML = `
       <div class="card"><h2>🔐 دخول الإدارة</h2>
-        <label>الرقم السري</label>
-        <input id="pinin" type="password" placeholder="••••" inputmode="numeric">
+        <label>رمز الإدارة</label>
+        <input id="pinin" type="password" placeholder="••••••••••••" autocapitalize="characters" dir="ltr">
         <button class="btn" onclick="tryPin()">دخول</button></div>`;
     return;
   }
   v.innerHTML = `<div class="card empty"><div class="big">⏳</div>جارٍ تحميل البيانات...</div>`;
   loadAdmin();
 }
-function tryPin() {
-  const saved = store.get("mraco-pin", "2389");
-  if ($("pinin").value === saved) { adminOk = true; render(); }
-  else alert("رقم سري خاطئ");
+async function tryPin() {
+  const code = $("pinin").value.trim();
+  if (!code) return;
+  try { await rpc("admin_overview", { p_code: code }); }
+  catch (e) { alert(/bad_code/.test(e.message) ? "رمز غير صحيح" : "تعذّر الاتصال: " + e.message); return; }
+  adminCode = code; adminOk = true; render();
 }
 async function loadAdmin() {
   try {
-    const [rs, as] = await Promise.all([
-      sbGet("requests?select=id,pharmacy_id,drug,note,address,area,is_rx,client_name,client_phone,status,price,date,time&order=created.desc&limit=100"),
-      sbGet("applications?select=*&order=created.desc"),
-    ]);
+    const data = await rpc("admin_overview", { p_code: adminCode });
+    const rs = data.requests, as = data.applications;
     allReqs = rs.map((r) => ({ rid: r.id, pharmacyId: r.pharmacy_id, drug: r.drug, note: r.note,
       address: r.address, area: r.area, isRx: r.is_rx, clientName: r.client_name, clientPhone: r.client_phone,
       status: r.status, price: r.price, date: r.date, time: r.time }));
@@ -1417,13 +854,6 @@ async function loadAdmin() {
     </div>
 
     <div class="card">
-      <h2>☁️ قاعدة البيانات</h2>
-      <button class="btn" onclick="seedPharmacies()">⬆️ رفع قاعدة الصيدليات (${SEED_PHARMACIES.length}) للسحابة</button>
-      <button class="btn blue" style="margin-top:8px" onclick="testWrite()">🔬 اختبار الاتصال والكتابة</button>
-      <div class="hint">اضغطه مرة واحدة فقط بعد إنشاء المشروع — يرفع كل صيدلياتك لقاعدة البيانات</div>
-    </div>
-
-    <div class="card">
       <h2>🏪 طلبات انضمام الصيدليات</h2>
       ${apps.length === 0 ? `<div class="empty">لا توجد طلبات انضمام بعد.</div>` :
         apps.map((a) => `
@@ -1440,53 +870,14 @@ async function loadAdmin() {
 
     <div class="card">
       <h2>🛡️ الأمن — حماية بياناتك</h2>
-      <div class="sec-item"><span>✅</span><span><b>الأرقام مخفية:</b> لا تظهر في الواجهة — تواصل بالأزرار فقط.</span></div>
-      <div class="sec-item"><span>✅</span><span><b>تسجيل إجباري</b> قبل أي استخدام.</span></div>
-      <div class="sec-item"><span>⚠️</span><span><b>مهم:</b> قاعدة البيانات في وضع تجريبي مفتوح لمدة 30 يوماً — اطلب مني قواعد الأمان النهائية قبل انتهائها.</span></div>
-      <label style="margin-top:12px">تغيير الرقم السري للإدارة (لهذا الجهاز)</label>
-      <input id="npin" type="password" placeholder="رقم سري جديد">
-      <button class="btn" onclick="changePin()">حفظ الرقم الجديد</button>
-      <div class="hint"><button class="link-a" onclick="adminOk=false;go('client')">خروج من الإدارة</button></div>
+      <div class="sec-item"><span>✅</span><span><b>الطلبات محمية:</b> كل مريض يرى طلباته فقط، والصيدلية تحتاج رمزها السري.</span></div>
+      <div class="sec-item"><span>⚠️</span><span><b>مهم:</b> لا تشارك رمز الإدارة أو رموز الصيدليات في المجموعات.</span></div>
+      <div class="hint"><button class="link-a" onclick="adminOk=false;adminCode='';go('client')">خروج من الإدارة</button></div>
     </div>`;
 }
-function changePin() {
-  const np = $("npin").value;
-  if (np.length < 4) { alert("الرقم قصير — 4 خانات على الأقل"); return; }
-  store.set("mraco-pin", np);
-  alert("تم تغيير الرقم السري ✓");
-}
-async function seedPharmacies() {
-  if (!confirm("رفع " + SEED_PHARMACIES.length + " صيدلية لقاعدة البيانات السحابية؟")) return;
-  const btn = document.querySelector(".btn[onclick='seedPharmacies()']");
-  if (btn) btn.textContent = "⏳ جارٍ الرفع...";
-  try {
-    await sbPost("pharmacies?on_conflict=id", SEED_PHARMACIES, "return=minimal,resolution=merge-duplicates");
-    alert("✓ تم رفع كل الصيدليات بنجاح! (" + SEED_PHARMACIES.length + " صيدلية)");
-    await loadPharmacies();
-  } catch (e) {
-    alert("فشل الرفع:\n" + (e.message || e) + "\n\nصوّر هذه الرسالة وأرسلها لكلود.");
-  }
-  if (btn) btn.textContent = "⬆️ رفع قاعدة الصيدليات (" + SEED_PHARMACIES.length + ") للسحابة";
-}
-async function testWrite() {
-  try {
-    await sbPost("pharmacies?on_conflict=id", [SEED_PHARMACIES[0]], "return=minimal,resolution=merge-duplicates");
-    alert("✓ اختبار الكتابة نجح! قاعدة البيانات تعمل بشكل كامل.");
-  } catch (e) {
-    alert("✗ اختبار الكتابة فشل:\n" + (e.message || e) + "\n\nصوّر هذه الرسالة وأرسلها لكلود.");
-  }
-}
-
 async function decideApp(aid, ok) {
   try {
-    await sbPatch("applications?id=eq." + aid, { status: ok ? "approved" : "rejected" });
-    if (ok) {
-      const a = apps.find((x) => x.aid === aid);
-      await sbPost("pharmacies", [{ id: "x" + Date.now(), name: "صيدلية " + a.name, phone: a.phone,
-        wa: a.phone.length === 10 && a.phone.startsWith("0") ? "249" + a.phone.slice(1) : "",
-        lat: null, lng: null, area: a.area || "", map: a.link || "" }]);
-      await loadPharmacies();
-    }
+    await rpc("admin_decide_application", { p_code: adminCode, p_aid: aid, p_ok: ok });
     renderAdmin();
   } catch (e) { alert("تعذّر التنفيذ: " + (e.message || e)); }
 }
