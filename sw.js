@@ -8,8 +8,8 @@ self.addEventListener("push", (e) => {
   e.waitUntil(
     self.registration.showNotification(d.title || "🔔 مراكو برو", {
       body: d.body || "وصلك طلب جديد — افتح التطبيق للرد",
-      icon: "icon-192-1.png",
-      badge: "icon-192-1.png",
+      icon: "icon-192-wine.png",
+      badge: "icon-192-wine.png",
       vibrate: [300, 100, 300, 100, 500],
       tag: "mraco-order",
       renotify: true,
