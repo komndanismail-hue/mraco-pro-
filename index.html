@@ -167,16 +167,18 @@ const mapReq = (r) => ({ rid: r.id, pharmacyId: r.pharmacy_id, drug: r.drug, not
 const SEED_PHARMACIES = [
   { id: "p58", name: "صيدلية 41 Pharmacy — د. ميهاد", lat: 15.566786, lng: 32.544130, area: "الخرطوم — وسط", map: "https://maps.app.goo.gl/LU24LsCy4dz35fX97", has_delivery: true },
   { id: "p55", name: "صيدلية د. نهى عابدين — أبو آدم شارع شرق", lat: 15.491363, lng: 32.498172, area: "أبو آدم", map: "https://maps.app.goo.gl/4yn4zLjTwkxFf5zS8" },
+  { id: "p59", name: "صيدلية الحجة أم سلمة", lat: 15.720338, lng: 32.485797, area: "أم درمان", map: "https://maps.app.goo.gl/bLeao3P2ZPXXkCFm6" },
 ];
 // مناطق التغطية المقترحة لكل صيدلية
 const COVERAGE = {
   p58: { zone: "center", areas: ["السوق العربي", "الخرطوم 2", "العمارات", "الرياض", "بري", "أركويت", "الطائف", "المعمورة"] },
   p55: { zone: "kalakla", areas: ["الكلاكلة", "أبو آدم", "اللاماب", "جبرة", "الصحافة"] },
+  p59: { zone: "omdurman", areas: ["أم درمان - الثورة", "أم درمان - الروضة", "أم درمان - العرضة"] },
 };
 const ZONES = [
   { id: "center", name: "وسط الخرطوم", area: "السوق العربي" },
   { id: "kalakla", name: "الكلاكلة وجنوبها", area: "الكلاكلة" },
-  { id: "omdurman", name: "أم درمان", area: "أم درمان - العرضة" },
+  { id: "omdurman", name: "أم درمان", area: "أم درمان - الثورة" },
 ];
 const AREAS = [
   { name: "أبو آدم", lat: 15.4914, lng: 32.4982 },
@@ -392,7 +394,7 @@ function renderClient() {
     ${sentToast ? `<div class="card" style="border-color:var(--ok)"><b>✓ وصل طلبك للصيدلية</b><button class="btn" onclick="go('orders')">تابع طلبك</button></div>` : ""}
     <div class="card">
       <h2>أهلاً ${esc(profile.name.split(" ")[0])}، أين أنت؟</h2>
-      <div class="zones">${ZONES.map((z) => `<button class="zone ${zone === z.id ? "on" : ""}" onclick="pickZone('${z.id}')">${z.name}<small>${z.id === "omdurman" ? "قريباً" : "متاحة الآن"}</small></button>`).join("")}</div>
+      <div class="zones">${ZONES.map((z) => `<button class="zone ${zone === z.id ? "on" : ""}" onclick="pickZone('${z.id}')">${z.name}<small>متاحة الآن</small></button>`).join("")}</div>
       ${customLoc ? `<div class="locchip"><span>✓ ${esc(customLoc.label)}${name ? " — قرب " + esc(name) : ""}</span><button onclick="clearLoc()">تغيير</button></div>`
       : `<select id="areasel" aria-label="اختر الحي" onchange="area=this.value;render()"><option value="">— أو اختر الحي بدقة —</option>
           ${AREAS.map((a) => `<option ${a.name === area ? "selected" : ""}>${a.name}</option>`).join("")}</select>
@@ -419,7 +421,7 @@ function pharmacyCards(loc, name) {
     .sort((a, b) => (b.hit - a.hit) || ((a.dist ?? 999) - (b.dist ?? 999)));
   const anyHit = list.some((p) => p.hit);
   return `<div class="sec"><h2>${loc ? "الصيدليات المقترحة لك" : "صيدلياتنا ومناطق تغطيتها"}</h2></div>
-    ${loc && !anyHit ? `<div class="soon">${name.startsWith("أم درمان") ? "🕌 <b>تغطية أم درمان قريباً.</b> " : "<b>منطقتك خارج التغطية المقترحة حالياً.</b> "}يمكنك مراسلة أقرب صيدلية، وتأكد منها من إمكانية الاستلام أو التوصيل.</div>` : ""}
+    ${loc && !anyHit ? `<div class="soon"><b>منطقتك خارج التغطية المقترحة حالياً.</b> يمكنك مراسلة أقرب صيدلية، وتأكد منها من إمكانية الاستلام أو التوصيل.</div>` : ""}
     ${list.map((p, i) => {
       const c = COVERAGE[p.id], best = loc && i === 0 && p.hit;
       return `<div class="ph ${best ? "best" : ""}">
@@ -891,7 +893,7 @@ function adminCard(r) {
       <button class="line" onclick="follow('${r.rid}',{p_status:'done'})">تم الحل</button>
       <button class="line" onclick="addNote('${r.rid}')">📝 ملاحظة</button>
     </div>
-    ${r.follow !== "done" && ["pending", "unavailable"].includes(r.status) && others.length ? `<div class="acts">${others.map((o) => `<button class="price" onclick="forwardReq('${r.rid}','${esc(o.id)}')">↪ حوّل إلى ${esc({ p58: "د. ميهاد", p55: "د. نهى عابدين" }[o.id] || o.name)}</button>`).join("")}</div>` : ""}
+    ${r.follow !== "done" && ["pending", "unavailable"].includes(r.status) && others.length ? `<div class="acts">${others.map((o) => `<button class="price" onclick="forwardReq('${r.rid}','${esc(o.id)}')">↪ حوّل إلى ${esc({ p58: "د. ميهاد", p55: "د. نهى عابدين", p59: "أم سلمة" }[o.id] || o.name)}</button>`).join("")}</div>` : ""}
   </div>`;
 }
 function drawAdminList() {
