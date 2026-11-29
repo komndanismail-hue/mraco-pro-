@@ -5,138 +5,119 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>مراكو برو — Mraco Pro | أقرب صيدلية فيها دواك</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0E7A5F">
+<meta name="theme-color" content="#6D1233">
 <link rel="icon" href="icon-192-1.png">
 <link rel="apple-touch-icon" href="icon-192-1.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-* { box-sizing: border-box; margin: 0; }
-body { min-height: 100vh; background: #F2F6F4; color: #14231E; font-family: 'IBM Plex Sans Arabic', sans-serif; padding-bottom: 40px; }
-.hdr { background: linear-gradient(160deg, #0B6650, #0E7A5F); color: #fff; padding: 20px 18px 16px; position: relative; overflow: hidden; }
-.hdr::after { content: ''; position: absolute; inset: 0; opacity: .12; pointer-events: none;
-  background: linear-gradient(115deg, transparent 47%, #fff 47%, #fff 53%, transparent 53%), linear-gradient(65deg, transparent 47%, #fff 47%, #fff 53%, transparent 53%); }
-.logo { display:flex; align-items:center; gap:10px; }
-.cross { width: 34px; height: 34px; background:#fff; border-radius: 9px; position: relative; flex-shrink:0; }
-.cross::before, .cross::after { content:''; position:absolute; background:#0E7A5F; border-radius:2px; top:50%; left:50%; transform:translate(-50%,-50%); }
-.cross::before { width:18px; height:6px; } .cross::after { width:6px; height:18px; }
-.logo h1 { font-family:'Readex Pro'; font-size:24px; font-weight:700; }
-.logo h1 span { font-size:13px; background:#fff; color:#0E7A5F; border-radius:7px; padding:2px 8px; margin-right:7px; vertical-align:middle; }
-.logo p { font-size:12px; opacity:.85; margin-top:2px; }
-.adm-link { position:absolute; top:14px; left:14px; background:rgba(255,255,255,.15); border:0; color:#fff; border-radius:9px; padding:6px 11px; font-family:inherit; font-size:12px; font-weight:700; cursor:pointer; z-index:3; }
-.tabs { display:flex; gap:6px; background:#fff; margin:-14px 16px 0; border-radius:14px; padding:5px; box-shadow:0 4px 16px rgba(11,102,80,.14); position:relative; z-index:2; }
-.tabs button { flex:1; border:0; background:transparent; padding:11px 6px; border-radius:10px; font-family:inherit; font-size:14px; font-weight:700; color:#5C6E67; cursor:pointer; }
-.tabs button.on { background:#0E7A5F; color:#fff; }
-.wrap { padding: 18px 16px 0; max-width: 560px; margin: 0 auto; }
-.card { background:#fff; border-radius:16px; padding:16px; margin-bottom:12px; box-shadow: 0 1px 4px rgba(20,35,30,.06); }
-label { display:block; font-size:13px; font-weight:700; color:#3C4F48; margin-bottom:6px; }
-input, select, textarea { width:100%; padding:12px 13px; border:1.5px solid #D6E2DD; border-radius:11px; font-family:inherit; font-size:15px; background:#FBFDFC; color:#14231E; margin-bottom:12px; }
-input:focus, select:focus, textarea:focus { outline:none; border-color:#0E7A5F; }
-.drugrow { display:flex; gap:8px; }
-.drugrow input { flex:1; }
-.camb { width:52px; height:49px; border:1.5px dashed #0E7A5F; border-radius:11px; background:#F7FBF9; font-size:20px; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-.ph { display:flex; align-items:center; gap:10px; padding:13px 14px; border:1.5px solid #E2EBE7; border-radius:13px; margin-bottom:9px; background:#fff; cursor:pointer; }
-.ph.sel { border-color:#0E7A5F; background:#F0F8F5; box-shadow:0 0 0 1px #0E7A5F; }
-.ph .info { flex:1; min-width:0; }
-.ph .nm { font-weight:700; font-size:15px; }
-.ph .ar { font-size:12.5px; color:#67796F; margin-top:2px; }
-.dist { font-family:'Readex Pro'; font-weight:700; font-size:13.5px; color:#0E7A5F; background:#E3F3EC; padding:5px 9px; border-radius:9px; white-space:nowrap; }
-.ico { display:flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:10px; text-decoration:none; flex-shrink:0; font-size:17px; }
-.wa { background:#25D366; } .mp { background:#E6F0FB; }
-.btn { width:100%; padding:14px; border:0; border-radius:13px; background:#0E7A5F; color:#fff; font-family:'Readex Pro'; font-size:16px; font-weight:700; cursor:pointer; margin-top:4px; }
-.btn:disabled { background:#B9CCC5; cursor:not-allowed; }
-.btn.blue { background:#1D5FA8; }
-.more { width:100%; padding:11px; border:1.5px dashed #0E7A5F; border-radius:11px; background:transparent; color:#0E7A5F; font-family:inherit; font-weight:700; font-size:13.5px; cursor:pointer; margin-top:2px; }
-.delivery-badge { background:linear-gradient(135deg,#1D5FA8,#4A90D9); color:#fff; padding:3px 9px; border-radius:11px; font-size:11px; font-weight:700; display:inline-block; margin-top:4px; animation:dpulse 2s infinite; white-space:nowrap; }
-@keyframes dpulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
-.dfilter { display:flex; align-items:center; gap:7px; background:#EBF3FC; border:1.5px solid #BDD7F2; border-radius:11px; padding:9px 12px; margin-bottom:10px; cursor:pointer; font-size:13.5px; font-weight:700; color:#1D5FA8; user-select:none; }
-.dfilter.on { background:#1D5FA8; border-color:#1D5FA8; color:#fff; }
-.dfilter input { display:none; }
-.sendmini { padding:9px 12px; border:0; border-radius:10px; background:#0E7A5F; color:#fff; font-family:inherit; font-weight:700; font-size:12.5px; cursor:pointer; flex-shrink:0; white-space:nowrap; }
-.sendmini:active { opacity:.8; }
-.sendmini.sent { background:#E3F3EC; color:#0E7A5F; border:1.5px solid #9ED4BD; cursor:default; }
-#basketbtn { position:fixed; top:12px; left:12px; z-index:999; width:56px; height:56px; border-radius:50%; background:#0E7A5F; color:#fff; font-size:26px; display:flex; align-items:center; justify-content:center; box-shadow:0 5px 16px rgba(0,0,0,.35); cursor:pointer; border:2.5px solid #fff; }
-#basketbtn .cnt { position:absolute; top:-7px; right:-7px; min-width:25px; height:25px; border-radius:13px; background:#E63946; color:#fff; font-size:13.5px; font-weight:800; display:flex; align-items:center; justify-content:center; padding:0 6px; border:2px solid #fff; font-family:inherit; }
-#basketbtn.hot .cnt { animation:cntpulse 1s infinite; }
-@keyframes cntpulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.25)} }
-#basketbtn.buzz { animation:bwiggle .55s ease 4; }
-@keyframes bwiggle { 0%,100%{transform:rotate(0)} 25%{transform:rotate(-13deg)} 75%{transform:rotate(13deg)} }
-#basketpanel { position:fixed; top:78px; left:10px; z-index:998; width:min(92vw,430px); max-height:68vh; overflow-y:auto; background:#fff; border-radius:18px; box-shadow:0 12px 40px rgba(0,0,0,.30); direction:rtl; padding:14px; }
-#basketpanel h3 { font-size:17px; color:#0A3D31; margin:2px 4px 10px; display:flex; justify-content:space-between; align-items:center; }
-#basketpanel .bx { border:1.5px solid #E8EFEA; border-radius:13px; padding:10px 12px; margin-bottom:8px; }
-#basketpanel .bx .d { font-weight:800; font-size:15px; color:#0A3D31; }
-#basketpanel .bx .m { font-size:12.5px; color:#7A8B84; margin-top:2px; }
-#basketpanel .bx .badge { font-size:12px; font-weight:800; padding:3px 10px; border-radius:10px; display:inline-block; margin-top:6px; }
-#basketpanel .closeb { border:0; background:#F1F5F3; border-radius:9px; padding:5px 12px; font-family:inherit; font-weight:800; cursor:pointer; color:#0A3D31; }
-#basketpanel .cacts { display:flex; gap:8px; margin-top:9px; }
-#basketpanel .cok { flex:1; border:0; border-radius:10px; padding:10px; background:#0E7A5F; color:#fff; font-family:inherit; font-weight:800; font-size:13.5px; cursor:pointer; }
-#basketpanel .cno { border:1.5px solid #E3B7B7; border-radius:10px; padding:10px 14px; background:#fff; color:#A33A3A; font-family:inherit; font-weight:800; font-size:13.5px; cursor:pointer; }
-.hint { font-size:12.5px; color:#67796F; text-align:center; margin:8px 0 4px; }
-.badge { display:inline-block; font-size:12px; font-weight:700; padding:4px 11px; border-radius:8px; }
-.req { border-right:4px solid #0E7A5F; }
-.req .top { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:8px; }
-.req .drug { font-family:'Readex Pro'; font-weight:700; font-size:16px; }
-.req .meta { font-size:13px; color:#4B5D55; line-height:1.7; }
-.req .time { font-size:11.5px; color:#8FA098; }
-.acts { display:flex; gap:8px; margin-top:12px; }
-.acts button { flex:1; padding:10px; border-radius:10px; border:0; font-family:inherit; font-weight:700; font-size:13.5px; cursor:pointer; }
-.ok { background:#0E7A5F; color:#fff; } .no { background:#FBE9E9; color:#A33A3A; } .go { background:#1D5FA8; color:#fff; }
-.price { background:#FDF1DE; color:#8A5A00; border:1.5px solid #EDD9AC !important; }
-.empty { text-align:center; padding:30px 16px; color:#7B8C84; font-size:14px; }
-.empty .big { font-size:38px; margin-bottom:10px; }
-h2 { font-family:'Readex Pro'; font-size:17px; margin:6px 0 12px; color:#0B4A3A; }
-.toast { background:#E3F3EC; border:1.5px solid #0E7A5F; color:#0B4A3A; border-radius:13px; padding:14px; text-align:center; font-weight:700; margin-bottom:12px; font-size:14.5px; }
-.photo-row { display:flex; gap:12px; align-items:flex-start; margin-bottom:12px; }
-.thumb { width:76px; height:76px; object-fit:cover; border-radius:11px; border:1.5px solid #D6E2DD; cursor:pointer; }
-.thumb.big { width:110px; height:110px; margin-top:8px; display:block; }
-.rm { width:100%; padding:8px; border:1.5px solid #E2B4B4; border-radius:10px; background:#fff; color:#A33A3A; font-family:inherit; font-weight:700; font-size:12.5px; cursor:pointer; }
-.chk { display:flex; align-items:center; gap:9px; font-size:13.5px; font-weight:700; color:#3C4F48; margin-bottom:4px; cursor:pointer; }
-.chk input { width:auto; margin:0; accent-color:#0E7A5F; }
-.badge.rx { background:#EFE9FB; color:#5B3FA8; margin-top:6px; }
-.modal { position:fixed; inset:0; background:rgba(10,20,16,.85); display:flex; align-items:center; justify-content:center; z-index:50; padding:20px; }
-.modal img { max-width:100%; max-height:90vh; border-radius:14px; }
-.stats { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:12px; }
-.stat { background:#F0F8F5; border-radius:12px; padding:11px 6px; text-align:center; }
-.stat .n { font-family:'Readex Pro'; font-size:22px; font-weight:700; color:#0E7A5F; }
-.stat .l { font-size:10.5px; color:#4B5D55; margin-top:3px; font-weight:700; }
-.shift { display:flex; justify-content:space-between; align-items:center; padding:9px 4px; border-bottom:1px solid #EEF3F1; font-size:13px; }
-.link-a { color:#1D5FA8; font-weight:700; font-size:13px; background:none; border:none; cursor:pointer; font-family:inherit; text-decoration:underline; }
-.sec-item { display:flex; gap:10px; padding:9px 0; border-bottom:1px solid #EEF3F1; font-size:13px; line-height:1.7; }
-.gps { width:100%; padding:13px; border:0; border-radius:11px; background:#1D5FA8; color:#fff; font-family:inherit; font-weight:700; font-size:14.5px; cursor:pointer; margin-bottom:9px; }
-.gps:disabled { opacity:.6; }
-.locrow { display:flex; gap:8px; }
-.locrow input { flex:1; }
-.locgo { padding:0 18px; border:0; border-radius:11px; background:#0E7A5F; color:#fff; font-family:inherit; font-weight:700; font-size:14px; cursor:pointer; height:49px; flex-shrink:0; }
-.locgo:disabled { background:#B9CCC5; }
-.locchip { display:flex; justify-content:space-between; align-items:center; background:#E3F3EC; border:1.5px solid #0E7A5F; border-radius:11px; padding:11px 13px; margin-bottom:12px; font-weight:700; font-size:13.5px; color:#0B4A3A; }
-.locchip button { border:0; background:#0E7A5F; color:#fff; border-radius:8px; padding:6px 12px; font-family:inherit; font-weight:700; font-size:12px; cursor:pointer; }
-#alertbar { display:none; position:fixed; top:0; left:0; right:0; z-index:60; background:#0B4A3A; color:#FFE9A8;
-  padding:11px 14px; font-size:13.5px; font-weight:700; text-align:center; line-height:1.6; box-shadow:0 3px 12px rgba(0,0,0,.3); }
-.offline { background:#FBE9E9; border:1px solid #E2B4B4; color:#A33A3A; border-radius:12px; padding:11px 13px; font-size:12.5px; margin-bottom:14px; text-align:center; font-weight:700; }
+:root{--wine:#6D1233;--wine-d:#470A21;--wine-l:#8F1D47;--rose:#F8ECF0;--rose-2:#EFD9E0;--gold:#C8A45D;--bg:#FAF7F8;--card:#fff;--ink:#2A141C;--muted:#7A656C;--line:#EADFE3;--ok:#1F7A55;--ok-bg:#E6F4EE;--warn:#92600A;--warn-bg:#FCF1DC;--bad:#B3261E;--bad-bg:#FCEBEA}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',sans-serif;padding-bottom:calc(92px + env(safe-area-inset-bottom));line-height:1.6}
+h1,h2,h3,.btn{font-family:'Readex Pro','IBM Plex Sans Arabic',sans-serif}
+.hdr{background:linear-gradient(150deg,var(--wine-d),var(--wine) 55%,var(--wine-l));color:#fff;padding:18px 18px 46px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+.hdr::after{content:'';position:absolute;width:230px;height:230px;border-radius:50%;border:34px solid rgba(255,255,255,.05);left:-70px;bottom:-130px;pointer-events:none}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:560px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:11px}
+.cross{width:42px;height:42px;background:#fff;border-radius:14px;position:relative;flex-shrink:0;box-shadow:0 0 0 2px var(--gold)}
+.cross::before,.cross::after{content:'';position:absolute;background:var(--wine);border-radius:3px;top:50%;left:50%;transform:translate(-50%,-50%)}
+.cross::before{width:21px;height:7px}.cross::after{width:7px;height:21px}
+.logo h1{font-size:22px;line-height:1.35}
+.logo h1 span{font-size:10.5px;border:1px solid var(--gold);color:#F3DFAE;border-radius:20px;padding:1px 8px;margin-inline-start:6px;vertical-align:middle;letter-spacing:1px}
+.logo p{font-size:12px;color:#EBD3DC}
+.adm-link{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:12px;padding:8px 12px;font:700 12px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;position:relative;z-index:3;white-space:nowrap}
+.wrap{max-width:560px;margin:-28px auto 0;padding:0 14px;position:relative;z-index:2}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:12px;box-shadow:0 8px 24px rgba(71,10,33,.06)}
+h2{font-size:17px;margin-bottom:12px;color:var(--wine-d)}
+label{display:block;font-size:13px;font-weight:700;color:#503640;margin-bottom:6px}
+input,select,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;font:400 16px 'IBM Plex Sans Arabic',sans-serif;background:#FFFDFD;color:var(--ink);margin-bottom:12px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--wine);box-shadow:0 0 0 3px rgba(109,18,51,.1)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:15px;background:var(--wine);color:#fff;font-size:15.5px;font-weight:700;cursor:pointer;margin-top:6px;text-align:center;text-decoration:none}
+.btn:active,.sendmini:active{transform:scale(.98)}
+.btn:disabled{background:#CDB8C0;cursor:not-allowed}
+.btn.blue,.btn.ghost{background:#fff;color:var(--wine);border:1.5px solid var(--wine)}
+.gps{width:100%;padding:13px;border:1.5px solid var(--wine);border-radius:14px;background:var(--rose);color:var(--wine);font:700 14.5px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;margin-bottom:12px}
+.locchip{display:flex;justify-content:space-between;align-items:center;background:var(--rose);border:1.5px solid var(--wine);border-radius:14px;padding:11px 13px;margin-bottom:12px;font-weight:700;font-size:13.5px;color:var(--wine-d)}
+.locchip button,.chipbtn{border:0;background:var(--wine);color:#fff;border-radius:10px;padding:6px 12px;font:700 12px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer}
+.zones{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.zone{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:10px 4px;cursor:pointer;font:700 12.5px 'IBM Plex Sans Arabic',sans-serif;color:var(--ink);line-height:1.5}
+.zone small{display:block;font-weight:500;font-size:10.5px;color:var(--muted)}
+.zone.on{background:var(--wine);border-color:var(--wine);color:#fff;box-shadow:0 6px 16px rgba(109,18,51,.25)}.zone.on small{color:#F3DFAE}
+.drugrow{display:flex;gap:8px}.drugrow input{flex:1;min-width:0}
+.camb{width:54px;height:51px;border:1.5px dashed var(--wine);border-radius:14px;background:var(--rose);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.chk{display:flex;align-items:center;gap:9px;cursor:pointer;margin:0}.chk input{width:20px;height:20px;margin:0;accent-color:var(--wine);flex-shrink:0}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:18px 4px 10px}.sec h2{margin:0}
+.ph{background:#fff;border:1px solid var(--line);border-radius:22px;padding:15px;margin-bottom:11px;box-shadow:0 8px 24px rgba(71,10,33,.05)}
+.ph.best{border:2px solid var(--wine);box-shadow:0 12px 28px rgba(109,18,51,.16)}
+.ribbon{display:inline-block;background:linear-gradient(90deg,#E9D29B,var(--gold));color:#3B2606;font-size:11.5px;font-weight:700;border-radius:20px;padding:3px 11px;margin-bottom:8px}
+.ph .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.ph .nm{font-weight:700;font-size:15.5px}.ph .ar{font-size:12.5px;color:var(--muted)}
+.dist{font-weight:700;font-size:12.5px;color:var(--wine);background:var(--rose);padding:5px 10px;border-radius:10px;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.tag{font-size:11.5px;border:1px solid var(--line);border-radius:20px;padding:2px 10px;color:#5E4650;background:#FFFCFC}
+.tag.hit{background:var(--wine);border-color:var(--wine);color:#fff;font-weight:700}
+.tag.dlv{background:var(--ok-bg);border-color:#BFE0D1;color:var(--ok);font-weight:700}
+.cov{font-size:11.5px;color:var(--muted);margin-top:10px;font-weight:700}
+.ph .row{display:flex;gap:8px;margin-top:12px}
+.sendmini{flex:1;padding:12px;border:0;border-radius:13px;background:var(--wine);color:#fff;font:700 14px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer}
+.sendmini.sent{background:var(--ok-bg);color:var(--ok);cursor:default}
+.ico{display:flex;align-items:center;justify-content:center;padding:0 14px;border-radius:13px;text-decoration:none;background:#fff;border:1.5px solid var(--line);color:var(--wine);font-weight:700;font-size:13px}
+.soon{border:1.5px dashed var(--gold);background:#FFFBF1;border-radius:18px;padding:13px 15px;font-size:13px;margin-bottom:11px}
+.hint{font-size:12.5px;color:var(--muted);text-align:center;margin:8px 0 4px}
+.badge{display:inline-block;white-space:nowrap;flex-shrink:0;font-size:12px;font-weight:700;padding:4px 11px;border-radius:20px}
+.rx{background:#F0EAF9;color:#5B3FA8;margin-top:6px}
+.req .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px}
+.req .drug{font-weight:700;font-size:16px;overflow-wrap:anywhere}
+.req .meta{font-size:13px;color:#59434C;line-height:1.8;overflow-wrap:anywhere}
+.req .time{font-size:11.5px;color:#9B8A90;margin-top:4px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:12px 0 2px}
+.step{font-size:11px;color:#A9979D;text-align:center}.step::before{content:'';display:block;height:5px;border-radius:5px;background:var(--line);margin-bottom:5px}
+.step.on{color:var(--wine);font-weight:700}.step.on::before{background:var(--wine)}
+.acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.acts button,.acts a{flex:1;min-width:92px;padding:11px 8px;border-radius:13px;border:1.5px solid transparent;font:700 13px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;text-align:center;text-decoration:none}
+.ok{background:var(--wine);color:#fff}.no{background:var(--bad-bg);color:var(--bad)}.go{background:#1F7A55;color:#fff}.line{background:#fff;color:var(--wine);border-color:var(--rose-2)!important}
+.price{background:var(--warn-bg);color:var(--warn);border-color:#EBD6A4!important}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.stat{background:var(--rose);border-radius:16px;padding:11px 4px;text-align:center}
+.stat .n{font-weight:700;font-size:21px;color:var(--wine)}.stat .l{font-size:10.5px;color:#5E4650;font-weight:700}
+.shift{display:flex;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:13px}
+.filters{display:flex;gap:7px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px}
+.filters button{white-space:nowrap;border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:7px 13px;font:700 12.5px 'IBM Plex Sans Arabic',sans-serif;color:var(--ink);cursor:pointer}
+.filters button.on{background:var(--wine);color:#fff;border-color:var(--wine)}
+.thumb{width:76px;height:76px;object-fit:cover;border-radius:14px;border:1.5px solid var(--line);cursor:pointer}.thumb.big{width:110px;height:110px;margin-top:8px;display:block}
+.photo-row{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.rm{width:100%;padding:9px;border:1.5px solid #E6BDBA;border-radius:12px;background:#fff;color:var(--bad);font:700 12.5px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer}
+.link-a{color:var(--wine);font-weight:700;font-size:13px;background:none;border:0;cursor:pointer;font-family:inherit;text-decoration:underline}
+.empty{text-align:center;padding:34px 16px;color:var(--muted);font-size:14px}.empty .big{font-size:40px;margin-bottom:8px}
+.offline{background:var(--bad-bg);border:1px solid #E6BDBA;color:var(--bad);border-radius:14px;padding:12px;font-size:13px;margin-bottom:14px;text-align:center;font-weight:700}
+.note-box{background:var(--warn-bg);color:#6E4A08;border-radius:14px;padding:10px 12px;font-size:12.5px;margin-top:10px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dose{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.dose b{font-size:16px;color:var(--wine)}
+.modal{position:fixed;inset:0;background:rgba(30,6,15,.9);display:flex;align-items:center;justify-content:center;z-index:2000;padding:20px}.modal img{max-width:100%;max-height:90vh;border-radius:16px}
+#alertbar{display:none;position:fixed;top:10px;left:12px;right:12px;max-width:536px;margin:0 auto;z-index:1500;background:var(--wine-d);color:#fff;border:1px solid var(--gold);padding:12px 14px;border-radius:16px;font-size:13.5px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3);white-space:pre-line}
+#nav{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:7px 6px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -6px 22px rgba(71,10,33,.09)}
+#nav button{border:0;background:none;font:700 11.5px 'IBM Plex Sans Arabic',sans-serif;color:#97838A;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;gap:2px}
+#nav svg{width:46px;height:28px;padding:3px 11px;border-radius:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#nav button.on{color:var(--wine)}#nav button.on svg{background:var(--rose)}
+#basketcnt{position:absolute;top:-3px;left:calc(50% - 25px);min-width:19px;height:19px;border-radius:10px;background:#D92D4B;color:#fff;font-size:11px;display:none;align-items:center;justify-content:center;border:2px solid #fff;padding:0 4px}
+@media (prefers-reduced-motion:no-preference){.card,.ph{animation:rise .28s ease both}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
 </style>
 </head>
 <body>
-
-<div class="hdr">
+<div class="hdr"><div class="hrow">
+  <div class="logo"><div class="cross"></div><div><h1>مراكو<span>PRO</span></h1><p>دواك من أقرب صيدلية — ولاية الخرطوم</p></div></div>
   <button class="adm-link" onclick="go('admin')">⚙️ الإدارة</button>
-  <div class="logo">
-    <div class="cross"></div>
-    <div>
-      <h1>مراكو <span>PRO</span></h1>
-      <p>أقرب صيدلية فيها دواك — ولاية الخرطوم</p>
-    </div>
-  </div>
-</div>
-
-<div class="tabs">
-  <button id="tab-client" onclick="go('client')">🔍 أبحث عن دواء</button>
-  <button id="tab-pharm" onclick="go('pharm')">💊 واجهة الصيدلي</button>
-</div>
-
-<div id="alertbar"></div>
-<div id="basketbtn" onclick="toggleBasket()" style="display:none">🛒<span class="cnt" id="basketcnt"></span></div>
-<div id="basketpanel" style="display:none"></div>
-<div class="wrap" id="view"></div>
+</div></div>
+<div id="alertbar" role="status"></div>
+<main class="wrap" id="view"></main>
+<nav id="nav">
+  <button id="tab-client" onclick="go('client')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>ابحث</button>
+  <button id="tab-orders" onclick="go('orders')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5z"/><path d="M9 9V6a3 3 0 016 0v3"/></svg>طلباتي<span id="basketcnt"></span></button>
+  <button id="tab-meds" onclick="go('meds')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M5 3L2 6M19 3l3 3"/></svg>جرعاتي</button>
+  <button id="tab-pharm" onclick="go('pharm')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10l2-6h12l2 6M5 10v10h14V10M12 12v5M9.5 14.5h5"/></svg>للصيدلي</button>
+</nav>
 <div id="imgmodal"></div>
 
 <script>
@@ -187,10 +168,18 @@ const SEED_PHARMACIES = [
   { id: "p58", name: "صيدلية 41 Pharmacy — د. ميهاد", lat: 15.566786, lng: 32.544130, area: "الخرطوم — وسط", map: "https://maps.app.goo.gl/LU24LsCy4dz35fX97", has_delivery: true },
   { id: "p55", name: "صيدلية د. نهى عابدين — أبو آدم شارع شرق", lat: 15.491363, lng: 32.498172, area: "أبو آدم", map: "https://maps.app.goo.gl/4yn4zLjTwkxFf5zS8" },
 ];
-// الصيدليات النشطة فقط
-const ACTIVE_IDS = ["p58", "p55"];
-
+// مناطق التغطية المقترحة لكل صيدلية
+const COVERAGE = {
+  p58: { zone: "center", areas: ["السوق العربي", "الخرطوم 2", "العمارات", "الرياض", "بري", "أركويت", "الطائف", "المعمورة"] },
+  p55: { zone: "kalakla", areas: ["الكلاكلة", "أبو آدم", "اللاماب", "جبرة", "الصحافة"] },
+};
+const ZONES = [
+  { id: "center", name: "وسط الخرطوم", area: "السوق العربي" },
+  { id: "kalakla", name: "الكلاكلة وجنوبها", area: "الكلاكلة" },
+  { id: "omdurman", name: "أم درمان", area: "أم درمان - العرضة" },
+];
 const AREAS = [
+  { name: "أبو آدم", lat: 15.4914, lng: 32.4982 },
   { name: "العمارات", lat: 15.5636, lng: 32.5599 }, { name: "الرياض", lat: 15.5731, lng: 32.5764 },
   { name: "بري", lat: 15.6011, lng: 32.5822 }, { name: "الخرطوم 2", lat: 15.5822, lng: 32.545 },
   { name: "السوق العربي", lat: 15.5921, lng: 32.5299 }, { name: "جبرة", lat: 15.5231, lng: 32.5321 },
@@ -204,8 +193,12 @@ const AREAS = [
 
 // ═══════════════ أدوات ═══════════════
 const $ = (id) => document.getElementById(id);
+function toast(msg) {
+  const bar = $("alertbar"); bar.textContent = msg; bar.style.display = "block";
+  clearTimeout(window.__alertT); window.__alertT = setTimeout(() => { bar.style.display = "none"; }, Math.max(3500, msg.length * 70));
+}
 const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-const today = () => new Date().toISOString().slice(0, 10);
+const today = (d = new Date()) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 const nowTime = () => new Date().toLocaleTimeString("ar-SD", { hour: "2-digit", minute: "2-digit" });
 function distKm(a, b) {
   const R = 6371, dLat = (b.lat - a.lat) * Math.PI / 180, dLng = (b.lng - a.lng) * Math.PI / 180;
@@ -250,15 +243,15 @@ function b64ToU8(s) {
 async function enablePush() {
   const btn = $("pushbtn");
   try {
-    if (!("serviceWorker" in navigator) || !("PushManager" in window)) { alert("متصفحك لا يدعم إشعارات Push"); return; }
+    if (!("serviceWorker" in navigator) || !("PushManager" in window)) { toast("متصفحك لا يدعم إشعارات Push"); return; }
     const perm = await Notification.requestPermission();
-    if (perm !== "granted") { alert("⚠️ فعّل الإشعارات من إعدادات المتصفح/التطبيق أولاً"); return; }
+    if (perm !== "granted") { toast("⚠️ فعّل الإشعارات من إعدادات المتصفح/التطبيق أولاً"); return; }
     const reg = await navigator.serviceWorker.ready;
     let sub = await reg.pushManager.getSubscription();
     if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToU8(VAPID_PUBLIC) });
     await rpc("pharm_subscribe_push", { ...pharmAuth(), p_sub: sub.toJSON() });
     if (btn) { btn.textContent = "✅ الإشعارات مفعّلة — هيوصلك تنبيه بكل طلب"; btn.disabled = true; }
-  } catch (e) { alert("تعذّر تفعيل الإشعارات: " + (e.message || e)); }
+  } catch (e) { toast("تعذّر تفعيل الإشعارات: " + (e.message || e)); }
 }
 async function subscribeClientPush() {
   try {
@@ -297,13 +290,7 @@ function beep() {
 function notify(title, body) {
   beep();
   try { if (notifyOK) new Notification(title, { body: body, icon: "icon-192-1.png" }); } catch (e) {}
-  const bar = $("alertbar");
-  if (bar) {
-    bar.innerHTML = "🔔 <b>" + esc(title) + "</b><br>" + esc(body);
-    bar.style.display = "block";
-    clearTimeout(window.__alertT);
-    window.__alertT = setTimeout(() => { bar.style.display = "none"; }, 9000);
-  }
+  toast("🔔 " + title + "\n" + body);
 }
 const inKhartoum = (c) => c && c.lat > 15.2 && c.lat < 15.95 && c.lng > 32.2 && c.lng < 32.85;
 function withTimeout(promise, ms) {
@@ -319,9 +306,9 @@ const store = {
 
 const STATUS = {
   pending: { label: "بانتظار رد الصيدلية", color: "#B96A00", bg: "#FDF1DE" },
-  available: { label: "الدواء متوفر ✓", color: "#0E7A5F", bg: "#E3F3EC" },
+  available: { label: "الدواء متوفر ✓", color: "#1F7A55", bg: "#E6F4EE" },
   unavailable: { label: "غير متوفر", color: "#A33A3A", bg: "#FBE9E9" },
-  delivering: { label: "مؤكد ✓", color: "#1D5FA8", bg: "#E6F0FB" },
+  delivering: { label: "مؤكد ✓", color: "#6D1233", bg: "#E6F0FB" },
   confirmed: { label: "أكّد العميل الطلب ✅ — جاري التجهيز", color: "#1D5FA8", bg: "#E6F0FB" },
   declined: { label: "ألغى العميل الطلب", color: "#6B7A74", bg: "#EFF2F0" },
 };
@@ -331,9 +318,11 @@ let mode = "client";
 let adminCode = "";
 let ALL = [];                 // الصيدليات من السحابة
 let profile = store.get("mraco-profile", null);
+let reminders = store.get("mraco-meds", []);
+let adminFilter = "todo", adminSearch = "";
 let pharmProfile = store.get("mraco-pharm", null);
 if (pharmProfile && !pharmProfile.code) pharmProfile = null;
-let customLoc = null, area = "", drug = "", note = "", address = "", photo = null, isRx = false;
+let customLoc = null, area = "", drug = "", note = "", address = store.get("mraco-address", ""), photo = null, isRx = false;
 let selected = [], showAll = false, sentToast = false, deliveryOnly = false;
 let myRequests = [], incoming = [], unsubClient = null, unsubPharm = null;
 let adminOk = false, apps = [], shifts = [], allReqs = [];
@@ -349,7 +338,6 @@ async function loadPharmacies() {
     catch (e1) { rows = []; } // القراءة عبر الـ view الآمن فقط — الجدول محمي بـ RLS
     if (rows && rows.length > 0) {
       ALL = rows.map((r) => {
-        r = { ...r, hidden: r.hidden || !ACTIVE_IDS.includes(r.id) };
         if (r.has_delivery == null) {
           const s = SEED_PHARMACIES.find((x) => x.id === r.id);
           if (s && s.has_delivery) return { ...r, has_delivery: true };
@@ -364,159 +352,158 @@ async function loadPharmacies() {
 // ═══════════════ التنقل ═══════════════
 function go(m) {
   mode = m; sentToast = false;
-  if (unsubClient) { clearInterval(unsubClient); unsubClient = null; }
   if (unsubPharm) { clearInterval(unsubPharm); unsubPharm = null; }
-  render();
+  render(); window.scrollTo(0, 0);
 }
 
-// ═══════════════ العرض ═══════════════
 function render() {
-  $("tab-client").className = mode === "client" ? "on" : "";
-  $("tab-pharm").className = mode === "pharm" ? "on" : "";
+  ["client", "orders", "meds", "pharm"].forEach((t) => $("tab-" + t).className = mode === t ? "on" : "");
   if (mode === "client") renderClient();
+  else if (mode === "orders") renderOrders();
+  else if (mode === "meds") renderMeds();
   else if (mode === "pharm") renderPharm();
   else renderAdmin();
-  if (typeof renderBasket === "function") renderBasket();
+  renderBadge();
+  if (profile) pollClientRequests();
 }
+
+function registerCard() {
+  return `<div class="card"><h2>أهلاً بك في مراكو برو 👋</h2>
+    <div class="hint" style="text-align:right;margin:0 0 12px">سجّل مرة واحدة ليعرف الصيدلي من يتواصل معه.</div>
+    <label for="rn">اسمك</label><input id="rn" placeholder="الاسم الكامل">
+    <label for="rp">رقم هاتفك</label><input id="rp" placeholder="09XXXXXXXX" inputmode="tel">
+    <button class="btn" onclick="registerClient()">ابدأ الآن</button></div>`;
+}
+const userPoint = () => customLoc || AREAS.find((a) => a.name === area) || null;
+function userAreaName() {
+  if (!customLoc) return area;
+  const near = AREAS.map((a) => ({ a, d: distKm(customLoc, a) })).sort((x, y) => x.d - y.d)[0];
+  return near && near.d <= 4 ? near.a.name : "";
+}
+const covers = (pid, name) => !!(COVERAGE[pid] && COVERAGE[pid].areas.includes(name));
+const fmtDist = (d) => d < 1 ? Math.round(d * 1000) + " م" : d.toFixed(1) + " كم";
+function pickZone(id) { customLoc = null; area = ZONES.find((z) => z.id === id).area; render(); }
 
 function renderClient() {
-  const v = $("view");
-  if (!profile) {
-    v.innerHTML = `
-      <div class="card">
-        <h2>مرحباً بك في مراكو برو 👋</h2>
-        <div class="hint" style="text-align:right;margin:0 0 12px">سجّل مرة واحدة فقط ليعرف الصيدلي من يتواصل معه ويوصل طلبك بثقة.</div>
-        <label>اسمك</label><input id="rn" placeholder="الاسم الكامل">
-        <label>رقم هاتفك</label><input id="rp" placeholder="09XXXXXXXX" inputmode="tel">
-        <button class="btn" onclick="registerClient()">تسجيل الدخول</button>
-      </div>`;
-    return;
-  }
-  const userLoc = customLoc || AREAS.find((a) => a.name === area);
-  const visible = ALL.filter((p) => !p.hidden);
-  const withCoords = visible.filter((p) => p.lat);
-  let nearby = userLoc ? withCoords.map((p) => ({ ...p, dist: distKm(userLoc, p) })).sort((a,b) => a.dist - b.dist) : [];
-  const deliveryCount = nearby.filter((p) => p.has_delivery).length;
-  if (deliveryOnly) nearby = nearby.filter((p) => p.has_delivery);
-  const shown = showAll ? nearby : nearby.slice(0, 8);
-
-  v.innerHTML = `
-    ${sentToast ? `<div class="toast">✓ تم إرسال طلبك يا ${esc(profile.name.split(" ")[0])}! تابع حالته أدناه.</div>` : ""}
+  if (!profile) { $("view").innerHTML = registerCard() + coverageList(); return; }
+  const loc = userPoint(), name = userAreaName();
+  const zone = name.startsWith("أم درمان") ? "omdurman" : (ZONES.find((z) => Object.keys(COVERAGE).some((id) => COVERAGE[id].zone === z.id && covers(id, name))) || {}).id;
+  $("view").innerHTML = `
+    ${sentToast ? `<div class="card" style="border-color:var(--ok)"><b>✓ وصل طلبك للصيدلية</b><button class="btn" onclick="go('orders')">تابع طلبك</button></div>` : ""}
+    <div class="card">
+      <h2>أهلاً ${esc(profile.name.split(" ")[0])}، أين أنت؟</h2>
+      <div class="zones">${ZONES.map((z) => `<button class="zone ${zone === z.id ? "on" : ""}" onclick="pickZone('${z.id}')">${z.name}<small>${z.id === "omdurman" ? "قريباً" : "متاحة الآن"}</small></button>`).join("")}</div>
+      ${customLoc ? `<div class="locchip"><span>✓ ${esc(customLoc.label)}${name ? " — قرب " + esc(name) : ""}</span><button onclick="clearLoc()">تغيير</button></div>`
+      : `<select id="areasel" aria-label="اختر الحي" onchange="area=this.value;render()"><option value="">— أو اختر الحي بدقة —</option>
+          ${AREAS.map((a) => `<option ${a.name === area ? "selected" : ""}>${a.name}</option>`).join("")}</select>
+        <button class="gps" id="gpsbtn" onclick="useGPS()">📍 حدد موقعي تلقائياً</button>`}
+    </div>
     <div class="card">
       <h2>ما الدواء الذي تبحث عنه؟</h2>
-      <label>موقعك</label>
-      ${customLoc ? `
-        <div class="locchip"><span>✓ ${esc(customLoc.label)}</span><button onclick="clearLoc()">تغيير</button></div>
-      ` : `
-        <button class="gps" id="gpsbtn" onclick="useGPS()">📍 حدد موقعي تلقائياً (GPS)</button>
-        <label style="margin-top:10px">أو اختر الحي يدوياً</label>
-        <select id="areasel" onchange="area=this.value;render()">
-          <option value="">— اختر الحي —</option>
-          ${AREAS.map((a) => `<option ${a.name === area ? "selected" : ""}>${a.name}</option>`).join("")}
-        </select>
-      `}
-      <label>ابحث بالاسم أو بالصورة 📷</label>
       <div class="drugrow">
-        <input id="drugin" placeholder="اسم الدواء: Amoxicillin 500mg" value="${esc(drug)}" oninput="drug=this.value;sentTo=[]">
-        <label class="camb">📷<input type="file" accept="image/*" onchange="handlePhoto(event)" style="display:none"></label>
+        <input id="drugin" aria-label="اسم الدواء" placeholder="مثال: Amoxicillin 500mg" value="${esc(drug)}" oninput="drug=this.value;sentTo=[];refreshSend()">
+        <label class="camb" aria-label="إرفاق صورة">📷<input type="file" accept="image/*" onchange="handlePhoto(event)" style="display:none"></label>
       </div>
-      ${photo ? `
-        <div class="photo-row">
-          <img class="thumb" src="${photo}" onclick="viewImg('${"_photo_"}')">
-          <div style="flex:1"><button class="rm" onclick="photo=null;render()">إزالة الصورة</button></div>
-        </div>` : ""}
-      <label>ملاحظة (اختياري)</label>
-      <input id="notein" placeholder="مثال: شراب للأطفال" value="${esc(note)}" oninput="note=this.value">
-      <label>موقعك التقريبي (ليعرف الصيدلي مكانك)</label>
+      ${photo ? `<div class="photo-row"><img class="thumb" src="${photo}" onclick="viewImg('_photo_')"><div style="flex:1"><button class="rm" onclick="photo=null;render()">إزالة الصورة</button></div></div>` : ""}
+      <input id="notein" aria-label="ملاحظة" placeholder="ملاحظة (اختياري): شراب للأطفال..." value="${esc(note)}" oninput="note=this.value">
+      <label for="addrin">عنوانك (ليعرف الصيدلي مكانك)</label>
       <textarea id="addrin" rows="2" placeholder="الحي، الشارع، أقرب معلم" oninput="address=this.value">${esc(address)}</textarea>
-      <label class="chk"><input type="checkbox" ${isRx ? "checked" : ""} onchange="isRx=this.checked"> دواء يُصرف بروشتة / تأمين (الروشتة المختومة مرفقة بالصورة)</label>
+      <label class="chk"><input type="checkbox" ${isRx ? "checked" : ""} onchange="isRx=this.checked"> دواء بروشتة أو تأمين (أرفق صورتها)</label>
     </div>
-
-    ${userLoc ? `
-      <div class="card">
-        <h2>أقرب الصيدليات إليك</h2>
-        <div class="hint">اكتب اسم الدواء والعنوان أعلاه ثم اضغط إرسال بجانب الصيدلية • 🗺️ لعرض الموقع</div>
-        ${deliveryCount > 0 ? `
-        <div class="dfilter ${deliveryOnly ? "on" : ""}" onclick="deliveryOnly=!deliveryOnly;render()">
-          🚚 ${deliveryOnly ? "✓ عرض صيدليات التوصيل فقط" : "أظهر الصيدليات التي توفر خدمة توصيل (" + deliveryCount + ")"}
-        </div>` : ""}
-        ${deliveryOnly && shown.length === 0 ? `<div class="hint">لا توجد صيدليات توصيل قريبة منك حالياً</div>` : ""}
-        ${shown.map((p) => `
-          <div class="ph">
-            <div class="info"><div class="nm">${esc(p.name)}</div>${p.area ? `<div class="ar">${esc(p.area)}</div>` : ""}${p.has_delivery ? `<span class="delivery-badge">🚚 خدمة توصيل</span>` : ""}</div>
-            <span class="dist">${p.dist < 1 ? Math.round(p.dist*1000) + " م" : p.dist.toFixed(1) + " كم"}</span>
-            ${p.map ? `<a class="ico mp" href="${esc(p.map)}" target="_blank" onclick="event.stopPropagation()">🗺️</a>` : ""}
-            ${sentTo.includes(p.id) ? `<button class="sendmini sent" disabled>✓ تم الإرسال</button>` : `<button class="sendmini" onclick="sendRequest('${p.id}')">إرسال 📤</button>`}
-          </div>`).join("")}
-        ${!showAll && nearby.length > 8 ? `<button class="more" onclick="showAll=true;render()">عرض كل الصيدليات (${nearby.length})</button>` : ""}
-      </div>` : ""}
-
-    `;
-
-  pollClientRequests();
+    <div id="phlist">${pharmacyCards(loc, name)}</div>`;
 }
+function refreshSend() { const el = $("phlist"); if (el) el.innerHTML = pharmacyCards(userPoint(), userAreaName()); }
 
+function pharmacyCards(loc, name) {
+  const list = ALL.filter((p) => !p.hidden).map((p) => ({ ...p, dist: loc && p.lat ? distKm(loc, p) : null, hit: covers(p.id, name) }))
+    .sort((a, b) => (b.hit - a.hit) || ((a.dist ?? 999) - (b.dist ?? 999)));
+  const anyHit = list.some((p) => p.hit);
+  return `<div class="sec"><h2>${loc ? "الصيدليات المقترحة لك" : "صيدلياتنا ومناطق تغطيتها"}</h2></div>
+    ${loc && !anyHit ? `<div class="soon">${name.startsWith("أم درمان") ? "🕌 <b>تغطية أم درمان قريباً.</b> " : "<b>منطقتك خارج التغطية المقترحة حالياً.</b> "}يمكنك مراسلة أقرب صيدلية، وتأكد منها من إمكانية الاستلام أو التوصيل.</div>` : ""}
+    ${list.map((p, i) => {
+      const c = COVERAGE[p.id], best = loc && i === 0 && p.hit;
+      return `<div class="ph ${best ? "best" : ""}">
+        ${best ? `<span class="ribbon">★ الأنسب لمنطقتك</span>` : ""}
+        <div class="top"><div><div class="nm">${esc(p.name)}</div><div class="ar">${esc(p.area || "")}</div></div>${p.dist != null ? `<span class="dist">${fmtDist(p.dist)}</span>` : ""}</div>
+        ${p.has_delivery ? `<div class="tags"><span class="tag dlv">🚚 خدمة توصيل — اسأل عن منطقتك</span></div>` : ""}
+        ${c ? `<div class="cov">مناطق التغطية المقترحة</div><div class="tags">${c.areas.map((a) => `<span class="tag ${a === name ? "hit" : ""}">${a}</span>`).join("")}</div>` : ""}
+        <div class="row">
+          ${!profile ? "" : sentTo.includes(p.id) ? `<button class="sendmini sent" disabled>✓ تم الإرسال</button>` : `<button class="sendmini" onclick="sendRequest('${esc(p.id)}')">${drug.trim() ? "أرسل الطلب" : "اطلب من هنا"}</button>`}
+          ${/^https:\/\//.test(p.map || "") ? `<a class="ico" href="${esc(p.map)}" target="_blank" rel="noopener">🗺️ الموقع</a>` : ""}
+        </div></div>`;
+    }).join("")}`;
+}
+function coverageList() { return pharmacyCards(null, ""); }
+
+// ═══════════════ طلباتي ═══════════════
 async function fetchClientRequests() {
   if (!profile) return;
   try {
     const rows = await rpc("client_list_requests", { p_token: clientToken() });
-    myRequests = rows.map(mapReq);
+    myRequests = rows.map((r) => ({ ...mapReq(r), created: r.created, help: r.help_requested }));
   } catch (e) { return; }
+  let changed = false;
   myRequests.forEach((r) => {
+    const sig = r.status + "|" + (r.price || "") + "|" + r.help;
     const prev = seenStatus[r.rid];
-    if (prev && prev !== r.status) {
-      const p = ALL.find((x) => x.id === r.pharmacyId);
-      const s = STATUS[r.status] || STATUS.pending;
-      notify("رد على طلبك: " + r.drug, (p ? p.name + " — " : "") + s.label + (r.price ? " — السعر: " + r.price + " ج" : ""));
-      basketUnseen++;
-      beep();
-      const bb = $("basketbtn");
-      if (bb) { bb.classList.remove("buzz"); void bb.offsetWidth; bb.classList.add("buzz"); }
+    if (!prev) changed = true;
+    else if (prev !== sig) {
+      changed = true;
+      if (prev.split("|").slice(0, 2).join("|") !== sig.split("|").slice(0, 2).join("|")) {
+        const p = ALL.find((x) => x.id === r.pharmacyId), st = STATUS[r.status] || STATUS.pending;
+        basketUnseen++;
+        notify("رد على طلبك: " + r.drug, (p ? p.name + " — " : "") + st.label + (r.price ? " — السعر: " + r.price + " ج" : ""));
+      }
     }
-    seenStatus[r.rid] = r.status;
+    seenStatus[r.rid] = sig;
   });
-  renderBasket();
+  renderBadge();
+  if (mode === "orders" && changed) renderOrders();
 }
-
-function renderBasket() {
-  const btn = $("basketbtn"), panel = $("basketpanel");
-  if (!btn || !panel) return;
-  if (mode !== "client" || !profile || myRequests.length === 0) {
-    btn.style.display = "none"; panel.style.display = "none"; return;
-  }
-  btn.style.display = "flex";
-  btn.classList.toggle("hot", basketUnseen > 0);
-  $("basketcnt").textContent = basketUnseen > 0 ? basketUnseen : myRequests.length;
-  if (!basketOpen) { panel.style.display = "none"; return; }
-  panel.style.display = "block";
-  panel.innerHTML = `
-    <h3>🛒 طلباتي <button class="closeb" onclick="toggleBasket()">✕ إغلاق</button></h3>
-    ${myRequests.map((r) => {
-      const p = ALL.find((x) => x.id === r.pharmacyId), s = STATUS[r.status] || STATUS.pending;
-      return `<div class="bx">
-        <div class="d">${esc(r.drug)} ${r.photo ? "📎" : ""}</div>
-        <div class="m">${esc(p ? p.name : "")}${r.isRx ? " • روشتة" : ""}${r.price ? " • السعر: " + r.price + " ج" : ""} • ${esc(r.time)}</div>
-        <span class="badge" style="color:${s.color};background:${s.bg}">${s.label}</span>
-        ${r.status === "available" ? `<div class="cacts">
-          <button class="cok" onclick="clientConfirm('${r.rid}','confirmed')">✅ أؤكد الطلب${r.price ? " — " + r.price + " ج" : ""}</button>
-          <button class="cno" onclick="clientConfirm('${r.rid}','declined')">✕ إلغاء</button>
-        </div>` : ""}
-      </div>`;
+function renderBadge() {
+  const el = $("basketcnt");
+  if (mode === "orders") basketUnseen = 0;
+  el.textContent = basketUnseen; el.style.display = basketUnseen > 0 ? "flex" : "none";
+}
+function renderOrders() {
+  if (!profile) { $("view").innerHTML = registerCard(); return; }
+  $("view").innerHTML = `<div class="card"><h2>🛍️ طلباتي</h2><div class="hint" style="text-align:right;margin:0">تتحدث الحالة تلقائياً.</div></div>
+    ${myRequests.length === 0 ? `<div class="card empty"><div class="big">📦</div>لا توجد طلبات هنا بعد.<button class="btn" onclick="go('client')">اطلب دواءك</button></div>` : myRequests.map((r) => {
+      const p = ALL.find((x) => x.id === r.pharmacyId), st = STATUS[r.status] || STATUS.pending;
+      const stage = r.status === "pending" ? 1 : ["confirmed", "delivering"].includes(r.status) ? 3 : 2;
+      const late = r.status === "pending" && r.created && Date.now() - Date.parse(r.created) > 20 * 60000;
+      const gone = r.status === "pending" && p && p.hidden;
+      return `<div class="card req">
+        <div class="top"><div><div class="drug">${esc(r.drug)}</div><div class="meta">${esc(p ? p.name : "")}${r.price ? " • <b>" + esc(r.price) + " ج</b>" : ""}</div></div>
+        <span class="badge" style="color:${st.color};background:${st.bg}">${st.label}</span></div>
+        ${!["unavailable", "declined"].includes(r.status) ? `<div class="steps">${["أُرسل", "ردّت الصيدلية", "مؤكد"].map((t, i) => `<div class="step ${i < stage ? "on" : ""}">${t}</div>`).join("")}</div>` : ""}
+        <div class="time">${esc(r.date)} — ${esc(r.time)}</div>
+        ${gone ? `<div class="note-box">هذه الصيدلية غير متاحة حالياً. أرسل طلبك لصيدلية أخرى.</div>` : late ? `<div class="note-box">تأخر الرد؟ جرّب صيدلية أخرى أو اطلب مساعدة الإدارة.</div>` : ""}
+        <div class="acts">
+          ${r.status === "available" ? `<button class="ok" onclick="clientConfirm('${r.rid}','confirmed')">✅ أؤكد الطلب</button><button class="no" onclick="clientConfirm('${r.rid}','declined')">إلغاء</button>` : ""}
+          ${r.status === "pending" || r.status === "unavailable" ? (r.help ? `<button class="line" disabled>✓ وصل طلبك للإدارة</button>` : `<button class="line" onclick="askHelp('${r.rid}')">🆘 مساعدة الإدارة</button>`) : ""}
+          <button class="line" onclick="reorder('${r.rid}')">🔁 اطلب مجدداً</button>
+        </div></div>`;
     }).join("")}`;
 }
-
-function toggleBasket() {
-  basketOpen = !basketOpen;
-  if (basketOpen) basketUnseen = 0;
-  renderBasket();
+function reorder(rid) {
+  const r = myRequests.find((x) => x.rid === rid); if (!r) return;
+  drug = r.drug; note = r.note || ""; address = r.address || address; isRx = false; photo = null; sentTo = [];
+  go("client");
 }
+async function askHelp(rid) {
+  if (!confirm("ستتمكن إدارة مراكو من الاتصال بك على رقمك المسجل لمتابعة هذا الطلب. موافق؟")) return;
+  try { await rpc("client_request_help", { p_token: clientToken(), p_rid: rid }); toast("✓ وصل طلبك للإدارة"); fetchClientRequests(); }
+  catch (e) { toast("تعذّر الإرسال، حاول مرة أخرى"); }
+}
+
 async function clientConfirm(rid, st) {
   if (st === "declined" && !confirm("متأكد من إلغاء الطلب؟")) return;
   try {
     if ((await rpc("client_set_status", { p_token: clientToken(), p_rid: rid, p_status: st })) !== true) throw new Error("تغيرت حالة الطلب، أعد المحاولة");
     fetchClientRequests();
-    if (st === "confirmed") alert("✅ تم تأكيد طلبك! الصيدلية استلمت التأكيد وستجهز الدواء.");
-  } catch (e) { alert("تعذّر التحديث: " + (e.message || e)); }
+    if (st === "confirmed") toast("✅ تم تأكيد طلبك، ووصل التأكيد للصيدلية");
+  } catch (e) { toast("تعذّر التحديث: " + (e.message || e)); }
 }
 function pollClientRequests() {
   if (unsubClient) return;
@@ -524,9 +511,63 @@ function pollClientRequests() {
   unsubClient = setInterval(fetchClientRequests, 15000);
 }
 
+// ═══════════════ جرعاتي — تذكير بمواعيد الدواء (محفوظ على الهاتف فقط) ═══════════════
+const saveMeds = () => store.set("mraco-meds", reminders);
+const daysLeft = (m) => m.days - Math.round((Date.parse(today()) - Date.parse(m.start)) / 86400000);
+const fmtTime = (t) => { const [h, m] = t.split(":").map(Number); return (h % 12 || 12) + ":" + String(m).padStart(2, "0") + (h < 12 ? " ص" : " م"); };
+function calendarUrl(m, t) {
+  const p = (n) => String(n).padStart(2, "0"), start = new Date(m.start + "T" + t + ":00");
+  const f = (d) => d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "T" + p(d.getHours()) + p(d.getMinutes()) + "00";
+  return "https://calendar.google.com/calendar/render?" + new URLSearchParams({ action: "TEMPLATE", text: "💊 موعد الدواء: " + m.name,
+    dates: f(start) + "/" + f(new Date(start.getTime() + 10 * 60000)), recur: "RRULE:FREQ=DAILY;COUNT=" + m.days,
+    ctz: Intl.DateTimeFormat().resolvedOptions().timeZone || "Africa/Khartoum", details: "تذكير من مراكو برو. التزم بتعليمات طبيبك أو الصيدلي." }).toString();
+}
+function renderMeds() {
+  const active = reminders.filter((m) => daysLeft(m) > 0);
+  const doses = active.flatMap((m) => m.times.map((t) => ({ m, t, key: today() + " " + t }))).sort((a, b) => a.t.localeCompare(b.t));
+  $("view").innerHTML = `
+    <div class="card"><h2>⏰ جرعات اليوم</h2>
+      ${doses.length === 0 ? `<div class="hint">أضف دواءك بالأسفل ليظهر جدول اليوم.</div>` : doses.map((d) => {
+        const done = (d.m.taken || []).includes(d.key);
+        return `<div class="dose"><div><b>${fmtTime(d.t)}</b><div>${esc(d.m.name)}</div></div><button class="chipbtn" style="${done ? "background:var(--ok)" : ""}" onclick="takeDose('${d.m.id}','${d.key}')">${done ? "✓ أخذتها" : "تسجيل الجرعة"}</button></div>`;
+      }).join("")}
+    </div>
+    <div class="card"><h2>➕ تذكير جديد</h2>
+      <label for="mn">اسم الدواء</label><input id="mn" maxlength="80" placeholder="اسم الدواء">
+      <label>مواعيد الجرعات (حسب وصفة طبيبك)</label>
+      <div class="row2">${[1, 2, 3, 4].map((i) => `<input type="time" class="mt" aria-label="الموعد ${i}">`).join("")}</div>
+      <label for="md">عدد الأيام</label><input id="md" type="number" inputmode="numeric" min="1" max="365" placeholder="مثال: 7">
+      <button class="btn" onclick="addMed()">حفظ التذكير</button>
+    </div>
+    ${active.map((m) => `<div class="card"><h2>${esc(m.name)}</h2><div class="hint" style="text-align:right">باقي ${daysLeft(m)} يوم</div>
+      <div class="note-box">ليصلك التنبيه والتطبيق مغلق: أضف كل موعد إلى تقويم هاتفك، واترك إشعارات التقويم مفعّلة. سيُحفظ اسم الدواء في تقويمك.</div>
+      <div class="acts">${m.times.map((t) => `<a class="line" href="${esc(calendarUrl(m, t))}" target="_blank" rel="noopener">📅 ${fmtTime(t)}</a>`).join("")}</div>
+      <div class="hint"><button class="link-a" onclick="delMed('${m.id}')">حذف التذكير من التطبيق</button> (احذف موعد التقويم من التقويم نفسه)</div></div>`).join("")}
+    <div class="hint">تذكير تنظيمي فقط ولا يغني عن تعليمات الطبيب أو الصيدلي. بياناته تبقى على هاتفك ما لم تضفها للتقويم.</div>`;
+}
+function addMed() {
+  const name = $("mn").value.trim(), days = parseInt($("md").value, 10);
+  const times = [...new Set([...document.querySelectorAll(".mt")].map((i) => i.value).filter(Boolean))].sort();
+  if (!name || !times.length || !(days >= 1 && days <= 365)) { toast("اكتب اسم الدواء وموعداً واحداً على الأقل وعدد الأيام"); return; }
+  reminders.push({ id: "m" + Date.now(), name, times, days, start: today(), taken: [] }); saveMeds(); askNotify(); renderMeds(); toast("✓ تم حفظ التذكير");
+}
+function takeDose(id, key) {
+  const m = reminders.find((x) => x.id === id); if (!m) return;
+  m.taken = (m.taken || []).includes(key) ? m.taken.filter((k) => k !== key) : [...(m.taken || []), key]; saveMeds(); renderMeds();
+}
+function delMed(id) { if (confirm("حذف هذا التذكير؟")) { reminders = reminders.filter((m) => m.id !== id); saveMeds(); renderMeds(); } }
+function checkDoses() {
+  const now = new Date(), hm = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+  reminders.filter((m) => daysLeft(m) > 0 && m.times.includes(hm)).forEach((m) => {
+    const key = today() + " " + hm;
+    if (m.alerted === key || (m.taken || []).includes(key)) return;
+    m.alerted = key; saveMeds(); notify("⏰ موعد الدواء", m.name);
+  });
+}
+
 function registerClient() {
   const n = $("rn").value.trim(), p = $("rp").value.trim();
-  if (!n || p.length < 9) { alert("أكمل الاسم ورقم الهاتف"); return; }
+  if (!n || p.length < 9) { toast("أكمل الاسم ورقم الهاتف"); return; }
   profile = { name: n, phone: p };
   store.set("mraco-profile", profile);
   askNotify();
@@ -535,22 +576,22 @@ function registerClient() {
 
 function clearLoc() { customLoc = null; render(); }
 function useGPS() {
-  if (!navigator.geolocation) { alert("جهازك لا يدعم تحديد الموقع"); return; }
+  if (!navigator.geolocation) { toast("جهازك لا يدعم تحديد الموقع"); return; }
   $("gpsbtn").textContent = "⏳ جارٍ تحديد موقعك...";
   navigator.geolocation.getCurrentPosition(
     (pos) => {
       const c = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-      if (!inKhartoum(c)) { alert("موقعك الحالي خارج ولاية الخرطوم 📍\n\nاختر الحي يدوياً من القائمة أسفل الزر."); render(); return; }
+      if (!inKhartoum(c)) { toast("موقعك الحالي خارج ولاية الخرطوم 📍\n\nاختر الحي يدوياً من القائمة أسفل الزر."); render(); return; }
       customLoc = { ...c, label: "موقعي الحالي (GPS) 📍" }; render();
     },
-    () => { alert("تعذّر تحديد الموقع — فعّل GPS أو استخدم الطرق الأخرى"); render(); },
+    () => { toast("تعذّر تحديد الموقع — فعّل GPS أو استخدم الطرق الأخرى"); render(); },
     { enableHighAccuracy: true, timeout: 10000 });
 }
 function applyLoc() {
   const t = $("locin").value;
   const c = parseLocation(t);
-  if (!c) { alert("لم أفهم الموقع — الصق الإحداثيات (15.5533, 32.5384) أو رمز Plus Code (HG3Q+89)"); return; }
-  if (!inKhartoum(c)) { alert("هذا الموقع خارج نطاق ولاية الخرطوم"); return; }
+  if (!c) { toast("لم أفهم الموقع — الصق الإحداثيات (15.5533, 32.5384) أو رمز Plus Code (HG3Q+89)"); return; }
+  if (!inKhartoum(c)) { toast("هذا الموقع خارج نطاق ولاية الخرطوم"); return; }
   customLoc = { ...c, label: "موقع من الخريطة (" + t.trim().slice(0, 20) + ")" };
   render();
 }
@@ -582,8 +623,10 @@ function viewImg(src) {
 }
 async function sendRequest(pid) {
   const targets = pid ? [pid] : selected;
-  if (!drug.trim() || !address.trim()) { alert("اكتب اسم الدواء وعنوانك في الأعلى أولاً"); return; }
-  if (targets.length === 0) { alert("اختر صيدلية"); return; }
+  if (!drug.trim() || !address.trim()) { const el = $(!drug.trim() ? "drugin" : "addrin"); if (el) { el.scrollIntoView({ block: "center" }); el.focus(); } toast(!drug.trim() ? "اكتب اسم الدواء أولاً" : "اكتب عنوانك أولاً"); return; }
+  if (window.__sending) return;
+  window.__sending = true;
+  if (targets.length === 0) { toast("اختر صيدلية"); return; }
   try {
     const rows = targets.map((tid) => ({
       pharmacy_id: tid, drug: drug.trim(), note: note.trim(), address: address.trim(),
@@ -593,10 +636,12 @@ async function sendRequest(pid) {
     }));
     for (const row of rows) await rpc("client_create_request", { p_token: clientToken(), p: row });
     targets.forEach((tid) => { if (!sentTo.includes(tid)) sentTo.push(tid); });
+    store.set("mraco-address", address.trim()); fetchClientRequests();
     subscribeClientPush();
     selected = []; photo = null; isRx = false; sentToast = true;
     render();
-  } catch (e) { alert("تعذّر الإرسال: " + (e.message || e)); }
+  } catch (e) { toast("تعذّر الإرسال: " + (e.message || e)); }
+  finally { window.__sending = false; }
 }
 
 // ═══════════════ واجهة الصيدلي ═══════════════
@@ -635,13 +680,13 @@ function renderPharm() {
 
 async function claimPharm() {
   const id = $("claim").value, n = $("pn").value.trim(), p = $("pp").value.trim();
-  if (!id || !n || p.length < 8) { alert("أكمل كل الحقول"); return; }
+  if (!id || !n || p.length < 8) { toast("أكمل كل الحقول"); return; }
   const btn = document.querySelector(".btn[onclick='claimPharm()']");
   if (btn) { btn.disabled = true; btn.textContent = "⏳ جارٍ التحقق من الرمز..."; }
   try {
     const ok = await rpc("pharm_login", { p_id: id, p_code: p });
     if (ok !== true) {
-      alert("⛔ الرمز غير صحيح لهذه الصيدلية.\n\nتواصل مع إدارة مراكو برو.");
+      toast("⛔ الرمز غير صحيح لهذه الصيدلية.\n\nتواصل مع إدارة مراكو برو.");
       if (btn) { btn.disabled = false; btn.textContent = "هذه صيدليتي — تسجيل"; }
       return;
     }
@@ -650,7 +695,7 @@ async function claimPharm() {
     askNotify();
     render();
   } catch (e) {
-    alert("تعذّر التحقق: " + (e.message || e));
+    toast("تعذّر التحقق: " + (e.message || e));
     if (btn) { btn.disabled = false; btn.textContent = "هذه صيدليتي — تسجيل"; }
   }
 }
@@ -722,11 +767,11 @@ async function setPrice(rid) {
   const v = prompt("سعر الدواء بالجنيه:", cur != null ? String(cur) : "");
   if (v === null) return;
   const clean = v.replace(/[^\d.]/g, "");
-  if (clean === "") { alert("أدخل رقماً صحيحاً"); return; }
+  if (clean === "") { toast("أدخل رقماً صحيحاً"); return; }
   const n = parseFloat(clean);
-  if (isNaN(n)) { alert("أدخل رقماً صحيحاً"); return; }
+  if (isNaN(n)) { toast("أدخل رقماً صحيحاً"); return; }
   try { await rpc("pharm_update_request", { ...pharmAuth(), p_rid: rid, p_price: n }); fetchIncoming(); }
-  catch (e) { alert("تعذّر الحفظ: " + (e.message || e)); }
+  catch (e) { toast("تعذّر الحفظ: " + (e.message || e)); }
 }
 async function setStatus(rid, status) {
   const body = { status: status };
@@ -738,7 +783,7 @@ async function setStatus(rid, status) {
     }
   }
   try { await rpc("pharm_update_request", { ...pharmAuth(), p_rid: rid, p_status: body.status, p_price: body.price ?? null }); fetchIncoming(); }
-  catch (e) { alert("تعذّر التحديث: " + (e.message || e)); }
+  catch (e) { toast("تعذّر التحديث: " + (e.message || e)); }
 }
 
 async function endShift() {
@@ -746,9 +791,9 @@ async function endShift() {
   try {
     const conf = t.filter((r) => ["available","delivering","confirmed"].includes(r.status)).length;
     await rpc("pharm_add_shift", { ...pharmAuth(), p_date: today(), p_time: nowTime(), p_total: t.length, p_confirmed: conf });
-    alert("تم حفظ تقرير الشفت ✓");
+    toast("تم حفظ تقرير الشفت ✓");
     loadShifts();
-  } catch (e) { alert("تعذّر الحفظ: " + (e.message || e)); }
+  } catch (e) { toast("تعذّر الحفظ: " + (e.message || e)); }
 }
 async function loadShifts() {
   try {
@@ -774,12 +819,12 @@ function renderJoin() {
 }
 async function submitJoin() {
   const n = $("jn").value.trim(), p = $("jp").value.trim();
-  if (!n || p.length < 9) { alert("أكمل الاسم ورقم الهاتف"); return; }
+  if (!n || p.length < 9) { toast("أكمل الاسم ورقم الهاتف"); return; }
   try {
     await rpc("submit_application", { p_name: n, p_phone: p, p_area: $("ja").value.trim(), p_link: $("jl").value.trim() });
-    alert("✓ تم إرسال طلبك! ستتم مراجعته والتواصل معك.");
+    toast("✓ تم إرسال طلبك! ستتم مراجعته والتواصل معك.");
     go("pharm");
-  } catch (e) { alert("تعذّر الإرسال: " + (e.message || e)); }
+  } catch (e) { toast("تعذّر الإرسال: " + (e.message || e)); }
 }
 
 // ═══════════════ لوحة الإدارة ═══════════════
@@ -800,90 +845,120 @@ async function tryPin() {
   const code = $("pinin").value.trim();
   if (!code) return;
   try { await rpc("admin_overview", { p_code: code }); }
-  catch (e) { alert(/bad_code/.test(e.message) ? "رمز غير صحيح" : "تعذّر الاتصال: " + e.message); return; }
+  catch (e) { toast(/bad_code/.test(e.message) ? "رمز غير صحيح" : "تعذّر الاتصال: " + e.message); return; }
   adminCode = code; adminOk = true; render();
 }
 async function loadAdmin() {
   try {
     const data = await rpc("admin_overview", { p_code: adminCode });
-    const rs = data.requests, as = data.applications;
-    allReqs = rs.map((r) => ({ rid: r.id, pharmacyId: r.pharmacy_id, drug: r.drug, note: r.note,
-      address: r.address, area: r.area, isRx: r.is_rx, clientName: r.client_name, clientPhone: r.client_phone,
-      status: r.status, price: r.price, date: r.date, time: r.time }));
-    apps = as.map((a) => ({ ...a, aid: a.id }));
-  } catch (e) { $("view").innerHTML = `<div class="offline">⚠️ تعذّر تحميل البيانات: ${esc(e.message || e)}</div>`; return; }
-
-  const todayR = allReqs.filter((r) => r.date === today());
-  const act = {};
-  allReqs.forEach((r) => { act[r.pharmacyId] = (act[r.pharmacyId] || 0) + 1; });
-  const top = Object.entries(act).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    allReqs = data.requests.map((r) => ({ ...mapReq(r), created: r.created, help: r.help_requested, flag: r.admin_flag, follow: r.admin_status, anote: r.admin_note }));
+    apps = data.applications.map((a) => ({ ...a, aid: a.id }));
+  } catch (e) { if (mode === "admin") $("view").innerHTML = `<div class="offline">⚠️ تعذّر تحميل البيانات: ${esc(e.message || e)}</div><button class="btn" onclick="render()">إعادة المحاولة</button>`; return; }
+  if (mode === "admin") drawAdmin();
+}
+const ageText = (r) => { const m = Math.max(0, Math.round((Date.now() - Date.parse(r.created)) / 60000)); return m < 60 ? "منذ " + m + " دقيقة" : m < 2880 ? "منذ " + Math.round(m / 60) + " ساعة" : "منذ " + Math.round(m / 1440) + " يوم"; };
+const isLate = (r) => r.status === "pending" && Date.now() - Date.parse(r.created) > 30 * 60000;
+const ADMIN_FILTERS = {
+  todo: ["تحتاج تواصل", (r) => r.follow === "new" && (r.help || r.flag || isLate(r) || ["confirmed", "unavailable"].includes(r.status))],
+  help: ["🆘 طلبوا مساعدة", (r) => r.help && r.follow !== "done"],
+  flag: ["⭐ مهمة", (r) => r.flag],
+  confirmed: ["✅ مؤكدة", (r) => r.status === "confirmed" && r.follow !== "done"],
+  contacted: ["تم التواصل", (r) => r.follow === "contacted"],
+  done: ["تم الحل", (r) => r.follow === "done"],
+  all: ["الكل", () => true],
+};
+function intlPhone(p) {
+  const d = String(p || "").replace(/\D/g, "").replace(/^00/, "");
+  return d.length === 10 && d.startsWith("0") ? "249" + d.slice(1) : d;
+}
+function adminCard(r) {
+  const p = ALL.find((x) => x.id === r.pharmacyId), st = STATUS[r.status] || STATUS.pending, num = intlPhone(r.clientPhone);
+  const msg = encodeURIComponent("السلام عليكم " + (r.clientName || "") + "، معك إدارة مراكو برو بخصوص طلبك: " + r.drug);
+  const others = ALL.filter((x) => !x.hidden && x.id !== r.pharmacyId);
+  return `<div class="card req" ${r.help || r.flag ? 'style="border:2px solid var(--gold)"' : ""}>
+    <div class="top"><div><div class="drug">${r.help ? "🆘 " : ""}💊 ${esc(r.drug)}${r.isRx ? " 🩺" : ""}</div><div class="meta">🏪 ${esc(p ? p.name : r.pharmacyId)}${p && p.hidden ? " <b>(غير متاحة)</b>" : ""}</div></div>
+    <span class="badge" style="color:${st.color};background:${st.bg}">${st.label}</span></div>
+    <div class="meta">👤 ${esc(r.clientName || "عميل")} — <span dir="ltr">${esc(r.clientPhone || "")}</span></div>
+    <div class="meta">📍 ${esc(r.area || "—")} — ${esc(r.address || "")}</div>
+    ${r.note ? `<div class="meta">📝 ${esc(r.note)}</div>` : ""}
+    ${r.price ? `<div class="meta">💰 ${esc(r.price)} ج</div>` : ""}
+    ${r.anote ? `<div class="note-box">ملاحظة الإدارة: ${esc(r.anote)}</div>` : ""}
+    <div class="time">${ageText(r)}${r.follow === "contacted" ? " • تم التواصل" : r.follow === "done" ? " • تم الحل" : ""}</div>
+    ${num.length >= 9 ? `<div class="acts"><a class="go" href="https://wa.me/${num}?text=${msg}" target="_blank" rel="noopener">واتساب</a><a class="ok" href="tel:+${num}">📞 اتصال</a><a class="line" href="sms:+${num}?body=${msg}">رسالة SMS</a></div>` : ""}
+    <div class="acts">
+      <button class="line" onclick="follow('${r.rid}',{p_flag:${!r.flag}})">${r.flag ? "★ إزالة التمييز" : "☆ مهم"}</button>
+      <button class="line" onclick="follow('${r.rid}',{p_status:'contacted'})">تم التواصل</button>
+      <button class="line" onclick="follow('${r.rid}',{p_status:'done'})">تم الحل</button>
+      <button class="line" onclick="addNote('${r.rid}')">📝 ملاحظة</button>
+    </div>
+    ${r.follow !== "done" && ["pending", "unavailable"].includes(r.status) && others.length ? `<div class="acts">${others.map((o) => `<button class="price" onclick="forwardReq('${r.rid}','${esc(o.id)}')">↪ حوّل إلى ${esc({ p58: "د. ميهاد", p55: "د. نهى عابدين" }[o.id] || o.name)}</button>`).join("")}</div>` : ""}
+  </div>`;
+}
+function drawAdminList() {
+  const q = adminSearch.trim().toLowerCase();
+  const list = allReqs.filter(ADMIN_FILTERS[adminFilter][1]).filter((r) => !q || [r.drug, r.clientName, r.clientPhone, r.area].join(" ").toLowerCase().includes(q))
+    .sort((a, b) => (b.help - a.help) || (b.flag - a.flag) || (Date.parse(b.created) - Date.parse(a.created)));
+  $("alist").innerHTML = list.length ? list.slice(0, 40).map(adminCard).join("") + (list.length > 40 ? `<div class="hint">تظهر أول 40 من ${list.length} — استخدم البحث</div>` : "") : `<div class="card empty"><div class="big">🎉</div>لا توجد طلبات في هذا القسم.</div>`;
+}
+function drawAdmin() {
+  const todayR = allReqs.filter((r) => r.created && today(new Date(r.created)) === today());
+  const answered = todayR.filter((r) => r.status !== "pending").length;
   const pending = apps.filter((a) => a.status === "pending");
-  const seeded = ALL.length > 0 && ALL !== SEED_PHARMACIES && ALL[0] && true;
-
+  const active = ALL.filter((p) => !p.hidden);
   $("view").innerHTML = `
-    <div class="card">
-      <h2>📈 نشاط التطبيق (كل المستخدمين)</h2>
+    <div class="card"><h2>📈 لوحة القيادة</h2>
       <div class="stats">
         <div class="stat"><div class="n">${todayR.length}</div><div class="l">طلبات اليوم</div></div>
-        <div class="stat"><div class="n">${allReqs.length}</div><div class="l">إجمالي الطلبات</div></div>
-        <div class="stat"><div class="n">${allReqs.reduce((a, r) => a + (Number(r.price) || 0), 0)}</div><div class="l">إجمالي المبالغ (ج)</div></div>
-        <div class="stat"><div class="n">${pending.length}</div><div class="l">طلبات انضمام</div></div>
+        <div class="stat"><div class="n">${todayR.length ? Math.round(answered / todayR.length * 100) : 0}%</div><div class="l">تم الرد اليوم</div></div>
+        <div class="stat"><div class="n">${allReqs.filter(ADMIN_FILTERS.todo[1]).length}</div><div class="l">تحتاج تواصل</div></div>
+        <div class="stat"><div class="n">${allReqs.filter(ADMIN_FILTERS.help[1]).length}</div><div class="l">طلب مساعدة</div></div>
       </div>
-      ${top.length ? `<label>أنشط الصيدليات (بعدد الطلبات)</label>` +
-        top.map(([pid, n]) => { const p = ALL.find((x) => x.id === pid);
-          return `<div class="shift"><span>${esc(p ? p.name : pid)}</span><b>${n} طلب</b></div>`; }).join("") : ""}
+      <label>استجابة الصيدليات (من أحدث ${allReqs.length} طلب)</label>
+      ${active.map((p) => { const mine = allReqs.filter((r) => r.pharmacyId === p.id), ans = mine.filter((r) => r.status !== "pending").length;
+        return `<div class="shift"><span>${esc(p.name)}</span><b>ردّت على ${ans} من ${mine.length}</b></div>`; }).join("")}
+      <button class="btn ghost" onclick="loadAdmin()">🔄 تحديث</button>
     </div>
-
-    <div class="card">
-      <h2>🧾 تفاصيل الطلبات (آخر 100)</h2>
-      ${allReqs.length === 0 ? `<div class="empty">لا توجد طلبات بعد.</div>` :
-        allReqs.slice(0, 40).map((r) => {
-          const p = ALL.find((x) => x.id === r.pharmacyId);
-          const s = STATUS[r.status] || STATUS.pending;
-          return `<div class="card req" style="margin-bottom:9px">
-            <div class="top"><div><div class="drug">💊 ${esc(r.drug)}${r.isRx ? " 🩺" : ""}</div>
-            <div class="meta">🏪 ${esc(p ? p.name : r.pharmacyId)}</div></div>
-            <span class="badge" style="color:${s.color};background:${s.bg}">${s.label}</span></div>
-            <div class="meta">💰 السعر: ${r.price ? esc(r.price) + " ج" : "غير محدد"}</div>
-            <div class="meta">📍 من: ${esc(r.area || "—")} — ${esc(r.address || "")}</div>
-            <div class="meta">👤 ${esc(r.clientName || "عميل")} — ${esc(r.clientPhone || "")}</div>
-            ${r.note ? `<div class="meta">📝 ${esc(r.note)}</div>` : ""}
-            <div class="time">${esc(r.date)} — ${esc(r.time)}</div>
-          </div>`;
-        }).join("")}
+    <div class="sec"><h2>📞 مركز التواصل</h2></div>
+    <input id="asearch" aria-label="بحث" placeholder="ابحث بالدواء أو الاسم أو الهاتف" value="${esc(adminSearch)}" oninput="adminSearch=this.value;drawAdminList()">
+    <div class="filters">${Object.entries(ADMIN_FILTERS).map(([k, f]) => `<button class="${adminFilter === k ? "on" : ""}" onclick="adminFilter='${k}';drawAdmin()">${f[0]} (${allReqs.filter(f[1]).length})</button>`).join("")}</div>
+    <div id="alist"></div>
+    <div class="card"><h2>🏪 طلبات انضمام الصيدليات (${pending.length})</h2>
+      ${apps.length === 0 ? `<div class="hint">لا توجد طلبات انضمام.</div>` : apps.map((a) => `<div class="req" style="padding:10px 0;border-bottom:1px solid var(--line)">
+          <div class="drug">صيدلية ${esc(a.name)}</div><div class="meta">📞 ${esc(a.phone)} — 📍 ${esc(a.area || "غير محدد")} — ${a.status === "approved" ? "مقبولة ✓" : a.status === "rejected" ? "مرفوضة" : "قيد المراجعة"}</div>
+          ${a.status === "pending" ? `<div class="acts"><button class="ok" onclick="decideApp('${a.aid}',true)">قبول</button><button class="no" onclick="decideApp('${a.aid}',false)">رفض</button></div>` : ""}</div>`).join("")}
     </div>
-
-    <div class="card">
-      <h2>🏪 طلبات انضمام الصيدليات</h2>
-      ${apps.length === 0 ? `<div class="empty">لا توجد طلبات انضمام بعد.</div>` :
-        apps.map((a) => `
-          <div class="card req" style="margin-bottom:9px">
-            <div class="top"><div><div class="drug">صيدلية ${esc(a.name)}</div>
-            <div class="meta">📞 ${esc(a.phone)} — 📍 ${esc(a.area || "غير محدد")}</div></div>
-            <span class="badge" style="${a.status === "approved" ? "color:#0E7A5F;background:#E3F3EC" : a.status === "rejected" ? "color:#A33A3A;background:#FBE9E9" : "color:#B96A00;background:#FDF1DE"}">
-              ${a.status === "approved" ? "مقبولة ✓" : a.status === "rejected" ? "مرفوضة" : "قيد المراجعة"}</span></div>
-            ${a.status === "pending" ? `<div class="acts">
-              <button class="ok" onclick="decideApp('${a.aid}',true)">✓ قبول وإضافة</button>
-              <button class="no" onclick="decideApp('${a.aid}',false)">رفض</button></div>` : ""}
-          </div>`).join("")}
-    </div>
-
-    <div class="card">
-      <h2>🛡️ الأمن — حماية بياناتك</h2>
-      <div class="sec-item"><span>✅</span><span><b>الطلبات محمية:</b> كل مريض يرى طلباته فقط، والصيدلية تحتاج رمزها السري.</span></div>
-      <div class="sec-item"><span>⚠️</span><span><b>مهم:</b> لا تشارك رمز الإدارة أو رموز الصيدليات في المجموعات.</span></div>
-      <div class="hint"><button class="link-a" onclick="adminOk=false;adminCode='';go('client')">خروج من الإدارة</button></div>
-    </div>`;
+    <div class="hint"><button class="link-a" onclick="adminOk=false;adminCode='';allReqs=[];go('client')">خروج من الإدارة</button></div>`;
+  drawAdminList();
 }
+async function follow(rid, args) {
+  try {
+    if ((await rpc("admin_follow", { p_code: adminCode, p_rid: rid, ...args })) !== true) throw new Error("لم يُحفظ");
+    const r = allReqs.find((x) => x.rid === rid);
+    if ("p_flag" in args) r.flag = args.p_flag; if (args.p_status) r.follow = args.p_status; if (args.p_note != null) r.anote = args.p_note;
+    drawAdmin();
+  } catch (e) { toast("تعذّر الحفظ: " + (e.message || e)); }
+}
+function addNote(rid) {
+  const v = prompt("ملاحظة المتابعة:", (allReqs.find((x) => x.rid === rid) || {}).anote || "");
+  if (v !== null) follow(rid, { p_note: v });
+}
+async function forwardReq(rid, pid) {
+  if (!confirm("حوّل الطلب بعد موافقة المريض فقط، لأن بياناته ستصل إلى الصيدلية الجديدة. هل وافق؟")) return;
+  try { await rpc("admin_forward_request", { p_code: adminCode, p_rid: rid, p_pharmacy: pid }); toast("✓ تم تحويل الطلب"); loadAdmin(); }
+  catch (e) { toast("تعذّر التحويل: " + (e.message || e)); }
+}
+
 async function decideApp(aid, ok) {
   try {
     await rpc("admin_decide_application", { p_code: adminCode, p_aid: aid, p_ok: ok });
     renderAdmin();
-  } catch (e) { alert("تعذّر التنفيذ: " + (e.message || e)); }
+  } catch (e) { toast("تعذّر التنفيذ: " + (e.message || e)); }
 }
 
 // ═══════════════ التشغيل ═══════════════
 loadPharmacies();
+if ("Notification" in window && Notification.permission === "granted") notifyOK = true;
+checkDoses(); setInterval(checkDoses, 20000);
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
 }
