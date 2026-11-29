@@ -746,6 +746,7 @@ async function fetchIncoming() {
         ${r.isRx ? `<span class="badge rx">🩺 روشتة / تأمين مرفقة</span>` : ""}
         ${safeImg(r.photo) ? `<img class="thumb big" src="${r.photo}" onclick="viewImgSrc('${r.rid}')">` : ""}
         <div class="time">وصل ${esc(r.date)} الساعة ${esc(r.time)}${r.price ? " • السعر المحدد: " + r.price + " ج" : ""}</div>
+        ${pharmContact(r)}
         ${r.status === "pending" ? `<div class="acts">
           <button class="ok" onclick="setStatus('${r.rid}','available')">✓ متوفر عندنا</button>
           <button class="no" onclick="setStatus('${r.rid}','unavailable')">غير متوفر</button></div>` : `<div class="acts">
@@ -760,6 +761,14 @@ function pollPharm() {
   unsubPharm = setInterval(fetchIncoming, 12000);
 }
 
+// أزرار تواصل الصيدلية مع العميل
+function pharmContact(r) {
+  const num = intlPhone(r.clientPhone);
+  if (num.length < 9) return "";
+  const me = (ALL.find((x) => x.id === pharmProfile.pharmacyId) || {}).name || "الصيدلية";
+  const msg = encodeURIComponent("السلام عليكم " + (r.clientName || "") + "، معك " + me + " عبر تطبيق مراكو برو بخصوص طلبك: " + r.drug + (r.status === "available" && r.price ? "\nالدواء متوفر، والسعر: " + r.price + " ج" : ""));
+  return `<div class="acts"><a class="go" href="https://wa.me/${num}?text=${msg}" target="_blank" rel="noopener">واتساب</a><a class="ok" href="tel:+${num}">📞 اتصال</a><a class="line" href="sms:+${num}?body=${msg}">رسالة SMS</a></div>`;
+}
 function viewImgSrc(rid) {
   const r = incoming.find((x) => x.rid === rid);
   if (r && r.photo) viewImg(r.photo);
