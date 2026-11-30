@@ -108,6 +108,20 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .hdr{background:linear-gradient(150deg,#082A30,#0E3A40 55%,#155059)}
 h2{color:#0E3A40}.logo p{color:#CFE3E5}
 .camb,.gps{border-color:#9FC0C3;color:#0E3A40}.dist{color:#0E3A40}
+/* جرعاتي: خط وأزرار أكبر لكبار السن */
+.meds h2{font-size:22px}
+.meds label{font-size:17px;margin-bottom:8px}
+.meds input{font-size:20px;padding:16px;min-height:60px}
+.meds .row2 input{font-size:18px;padding:14px 8px;min-width:0}
+.meds .btn{font-size:20px;padding:18px;min-height:62px}
+.meds .dose{padding:16px 0;gap:12px;font-size:20px;font-weight:700;overflow-wrap:anywhere}
+.meds .dose>div{min-width:0}
+.meds .dose b{font-size:26px}
+.meds .dose .chipbtn{font-size:19px;padding:14px 16px;min-height:60px;min-width:132px;border-radius:16px;flex-shrink:0}
+.meds .hint{font-size:16px;line-height:1.8}
+.meds .note-box{font-size:17px;line-height:1.8;padding:14px}
+.meds .acts a{font-size:19px;padding:17px 8px;min-width:130px}
+.meds .link-a{font-size:17px;padding:12px 4px}
 </style>
 </head>
 <body>
@@ -532,7 +546,7 @@ function calendarUrl(m, t) {
 function renderMeds() {
   const active = reminders.filter((m) => daysLeft(m) > 0);
   const doses = active.flatMap((m) => m.times.map((t) => ({ m, t, key: today() + " " + t }))).sort((a, b) => a.t.localeCompare(b.t));
-  $("view").innerHTML = `
+  $("view").innerHTML = `<div class="meds">
     <div class="card"><h2>⏰ جرعات اليوم</h2>
       ${doses.length === 0 ? `<div class="hint">أضف دواءك بالأسفل ليظهر جدول اليوم.</div>` : doses.map((d) => {
         const done = (d.m.taken || []).includes(d.key);
@@ -550,7 +564,7 @@ function renderMeds() {
       <div class="note-box">ليصلك التنبيه والتطبيق مغلق: أضف كل موعد إلى تقويم هاتفك، واترك إشعارات التقويم مفعّلة. سيُحفظ اسم الدواء في تقويمك.</div>
       <div class="acts">${m.times.map((t) => `<a class="line" href="${esc(calendarUrl(m, t))}" target="_blank" rel="noopener">📅 ${fmtTime(t)}</a>`).join("")}</div>
       <div class="hint"><button class="link-a" onclick="delMed('${m.id}')">حذف التذكير من التطبيق</button> (احذف موعد التقويم من التقويم نفسه)</div></div>`).join("")}
-    <div class="hint">تذكير تنظيمي فقط ولا يغني عن تعليمات الطبيب أو الصيدلي. بياناته تبقى على هاتفك ما لم تضفها للتقويم.</div>`;
+    <div class="hint">تذكير تنظيمي فقط ولا يغني عن تعليمات الطبيب أو الصيدلي. بياناته تبقى على هاتفك ما لم تضفها للتقويم.</div></div>`;
 }
 function addMed() {
   const name = $("mn").value.trim(), days = parseInt($("md").value, 10);
