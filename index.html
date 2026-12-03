@@ -184,7 +184,7 @@ const mapReq = (r) => ({ rid: r.id, pharmacyId: r.pharmacy_id, drug: r.drug, not
 
 // ═══════════════ البيانات الأولية (تُرفع للسحابة من لوحة الإدارة أول مرة) ═══════════════
 const SEED_PHARMACIES = [
-  { id: "p58", name: "صيدلية 41 Pharmacy — د. ميهاد", lat: 15.566786, lng: 32.544130, area: "الخرطوم — وسط", map: "https://maps.app.goo.gl/LU24LsCy4dz35fX97", has_delivery: true },
+  { id: "p58", name: "صيدلية 41 Pharmacy — د. مهاد", lat: 15.566786, lng: 32.544130, area: "الخرطوم — وسط", map: "https://maps.app.goo.gl/LU24LsCy4dz35fX97", has_delivery: true },
   { id: "p55", name: "صيدلية د. نهى عابدين — أبو آدم شارع شرق", lat: 15.491363, lng: 32.498172, area: "أبو آدم", map: "https://maps.app.goo.gl/4yn4zLjTwkxFf5zS8" },
   { id: "p59", name: "صيدلية الحجة أم سلمة", lat: 15.720338, lng: 32.485797, area: "أم درمان", map: "https://maps.app.goo.gl/bLeao3P2ZPXXkCFm6" },
 ];
@@ -336,7 +336,7 @@ const STATUS = {
 
 // ═══════════════ الحالة العامة ═══════════════
 let mode = "client";
-let adminCode = "";
+let adminCode = store.get("mraco-admin", ""); // محفوظ على هذا الجهاز فقط بعد دخول ناجح
 let ALL = [];                 // الصيدليات من السحابة
 let profile = store.get("mraco-profile", null);
 let reminders = store.get("mraco-meds", []);
@@ -346,7 +346,7 @@ if (pharmProfile && !pharmProfile.code) pharmProfile = null;
 let customLoc = null, area = "", drug = "", note = "", address = store.get("mraco-address", ""), photo = null, isRx = false;
 let selected = [], showAll = false, sentToast = false, deliveryOnly = false;
 let myRequests = [], incoming = [], unsubClient = null, unsubPharm = null;
-let adminOk = false, apps = [], shifts = [], allReqs = [];
+let adminOk = !!adminCode, apps = [], shifts = [], allReqs = [];
 let basketOpen = false, basketUnseen = 0, sentTo = [];
 
 // ═══════════════ تحميل الصيدليات من السحابة ═══════════════
@@ -865,6 +865,7 @@ function renderAdmin() {
       <div class="card"><h2>🔐 دخول الإدارة</h2>
         <label>رمز الإدارة</label>
         <input id="pinin" type="password" placeholder="••••••••••••" autocapitalize="characters" dir="ltr">
+        <label><input id="pinkeep" type="checkbox" checked style="width:auto;margin-inline-end:6px">تذكّرني على هذا الهاتف</label>
         <button class="btn" onclick="tryPin()">دخول</button></div>`;
     return;
   }
@@ -876,16 +877,21 @@ async function tryPin() {
   if (!code) return;
   try { await rpc("admin_overview", { p_code: code }); }
   catch (e) { toast(/bad_code/.test(e.message) ? "رمز غير صحيح" : "تعذّر الاتصال: " + e.message); return; }
-  adminCode = code; adminOk = true; render();
+  adminCode = code; adminOk = true;
+  store.set("mraco-admin", $("pinkeep").checked ? code : "");
+  render();
 }
 async function loadAdmin() {
   try {
     const data = await rpc("admin_overview", { p_code: adminCode });
     allReqs = data.requests.map((r) => ({ ...mapReq(r), created: r.created, help: r.help_requested, flag: r.admin_flag, follow: r.admin_status, anote: r.admin_note }));
     apps = data.applications.map((a) => ({ ...a, aid: a.id }));
-  } catch (e) { if (mode === "admin") $("view").innerHTML = `<div class="offline">⚠️ تعذّر تحميل البيانات: ${esc(e.message || e)}</div><button class="btn" onclick="render()">إعادة المحاولة</button>`; return; }
+  } catch (e) {
+    if (/bad_code/.test(e.message)) { forgetAdmin(); if (mode === "admin") render(); return; } // تغيّر الرمز
+    if (mode === "admin") $("view").innerHTML = `<div class="offline">⚠️ تعذّر تحميل البيانات: ${esc(e.message || e)}</div><button class="btn" onclick="render()">إعادة المحاولة</button>`; return; }
   if (mode === "admin") drawAdmin();
 }
+function forgetAdmin() { adminOk = false; adminCode = ""; allReqs = []; store.set("mraco-admin", ""); }
 const ageText = (r) => { const m = Math.max(0, Math.round((Date.now() - Date.parse(r.created)) / 60000)); return m < 60 ? "منذ " + m + " دقيقة" : m < 2880 ? "منذ " + Math.round(m / 60) + " ساعة" : "منذ " + Math.round(m / 1440) + " يوم"; };
 const isLate = (r) => r.status === "pending" && Date.now() - Date.parse(r.created) > 30 * 60000;
 const ADMIN_FILTERS = {
@@ -921,7 +927,7 @@ function adminCard(r) {
       <button class="line" onclick="follow('${r.rid}',{p_status:'done'})">تم الحل</button>
       <button class="line" onclick="addNote('${r.rid}')">📝 ملاحظة</button>
     </div>
-    ${r.follow !== "done" && ["pending", "unavailable"].includes(r.status) && others.length ? `<div class="acts">${others.map((o) => `<button class="price" onclick="forwardReq('${r.rid}','${esc(o.id)}')">↪ حوّل إلى ${esc({ p58: "د. ميهاد", p55: "د. نهى عابدين", p59: "أم سلمة" }[o.id] || o.name)}</button>`).join("")}</div>` : ""}
+    ${r.follow !== "done" && ["pending", "unavailable"].includes(r.status) && others.length ? `<div class="acts">${others.map((o) => `<button class="price" onclick="forwardReq('${r.rid}','${esc(o.id)}')">↪ حوّل إلى ${esc({ p58: "د. مهاد", p55: "د. نهى عابدين", p59: "أم سلمة" }[o.id] || o.name)}</button>`).join("")}</div>` : ""}
   </div>`;
 }
 function drawAdminList() {
@@ -957,7 +963,7 @@ function drawAdmin() {
           <div class="drug">صيدلية ${esc(a.name)}</div><div class="meta">📞 ${esc(a.phone)} — 📍 ${esc(a.area || "غير محدد")} — ${a.status === "approved" ? "مقبولة ✓" : a.status === "rejected" ? "مرفوضة" : "قيد المراجعة"}</div>
           ${a.status === "pending" ? `<div class="acts"><button class="ok" onclick="decideApp('${a.aid}',true)">قبول</button><button class="no" onclick="decideApp('${a.aid}',false)">رفض</button></div>` : ""}</div>`).join("")}
     </div>
-    <div class="hint"><button class="link-a" onclick="adminOk=false;adminCode='';allReqs=[];go('client')">خروج من الإدارة</button></div>`;
+    <div class="hint"><button class="link-a" onclick="forgetAdmin();go('client')">خروج من الإدارة</button></div>`;
   drawAdminList();
 }
 async function follow(rid, args) {
