@@ -180,7 +180,7 @@ const sbPatch = (p, body) =>
 const mapReq = (r) => ({ rid: r.id, pharmacyId: r.pharmacy_id, drug: r.drug, note: r.note,
   address: r.address, area: r.area, photo: r.photo, isRx: r.is_rx,
   clientName: r.client_name, clientPhone: r.client_phone,
-  status: r.status, price: r.price, date: r.date, time: r.time });
+  status: r.status, price: r.price, date: r.date, time: r.time, unverified: r.phone_verified === false });
 
 // ═══════════════ البيانات الأولية (تُرفع للسحابة من لوحة الإدارة أول مرة) ═══════════════
 const SEED_PHARMACIES = [
@@ -410,7 +410,7 @@ function renderClient() {
   const loc = userPoint(), name = userAreaName();
   const zone = name.startsWith("أم درمان") ? "omdurman" : (ZONES.find((z) => Object.keys(COVERAGE).some((id) => COVERAGE[id].zone === z.id && covers(id, name))) || {}).id;
   $("view").innerHTML = `
-    ${sentToast ? `<div class="card" style="border-color:var(--ok)"><b>✓ وصل طلبك للصيدلية</b><button class="btn" onclick="go('orders')">تابع طلبك</button></div>` : ""}
+    ${sentToast ? `<div class="card" style="border-color:var(--ok)"><b>✓ تم استلام طلبك</b><div class="hint">إذا كان هذا أول طلب برقمك فأكّد الرقم من «طلباتي» ليصل للصيدلية.</div><button class="btn" onclick="go('orders')">تابع طلبك</button></div>` : ""}
     <div class="card">
       <h2>أهلاً ${esc(profile.name.split(" ")[0])}، أين أنت؟</h2>
       <div class="zones">${ZONES.map((z) => `<button class="zone ${zone === z.id ? "on" : ""}" onclick="pickZone('${z.id}')">${z.name}<small>متاحة الآن</small></button>`).join("")}</div>
@@ -465,7 +465,7 @@ async function fetchClientRequests() {
   } catch (e) { return; }
   let changed = false;
   myRequests.forEach((r) => {
-    const sig = r.status + "|" + (r.price || "") + "|" + r.help;
+    const sig = r.status + "|" + (r.price || "") + "|" + r.help + "|" + r.unverified;
     const prev = seenStatus[r.rid];
     if (!prev) changed = true;
     else if (prev !== sig) {
@@ -499,6 +499,9 @@ function renderOrders() {
         <span class="badge" style="color:${st.color};background:${st.bg}">${st.label}</span></div>
         ${!["unavailable", "declined"].includes(r.status) ? `<div class="steps">${["أُرسل", "ردّت الصيدلية", "مؤكد"].map((t, i) => `<div class="step ${i < stage ? "on" : ""}">${t}</div>`).join("")}</div>` : ""}
         <div class="time">${esc(r.date)} — ${esc(r.time)}</div>
+        ${r.unverified ? `<div class="note-box">🔐 <b>طلبك لم يصل للصيدلية بعد.</b> سنرسل رمز تحقق من 6 أرقام إلى رقمك على واتساب. اكتبه هنا:
+          <input id="otp-${r.rid}" inputmode="numeric" maxlength="6" autocomplete="one-time-code" dir="ltr" placeholder="------" aria-label="رمز التحقق">
+          <button class="btn" onclick="verifyPhone('${r.rid}')">تأكيد رقمي</button></div>` : ""}
         ${gone ? `<div class="note-box">هذه الصيدلية غير متاحة حالياً. أرسل طلبك لصيدلية أخرى.</div>` : late ? `<div class="note-box">تأخر الرد؟ جرّب صيدلية أخرى أو اطلب مساعدة الإدارة.</div>` : ""}
         <div class="acts">
           ${r.status === "available" ? `<button class="ok" onclick="clientConfirm('${r.rid}','confirmed')">✅ أؤكد الطلب</button><button class="no" onclick="clientConfirm('${r.rid}','declined')">إلغاء</button>` : ""}
@@ -506,6 +509,15 @@ function renderOrders() {
           <button class="line" onclick="reorder('${r.rid}')">🔁 اطلب مجدداً</button>
         </div></div>`;
     }).join("")}`;
+}
+async function verifyPhone(rid) {
+  const code = $("otp-" + rid).value.replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).trim();
+  if (!/^\d{6}$/.test(code)) { toast("اكتب الرمز المكوّن من 6 أرقام"); return; }
+  try {
+    const res = await rpc("client_verify_phone", { p_token: clientToken(), p_rid: rid, p_otp: code });
+    if (res === "ok") { toast("✓ تم تأكيد رقمك ووصل طلبك للصيدلية"); await fetchClientRequests(); renderOrders(); }
+    else toast(res === "wrong" ? "الرمز غير صحيح" : res === "locked" ? "محاولات كثيرة. اطلب رمزاً جديداً من الإدارة" : "لا يوجد رمز صالح. انتظر رسالة واتساب من الإدارة");
+  } catch (e) { toast("تعذّر التحقق، حاول مرة أخرى"); }
 }
 function reorder(rid) {
   const r = myRequests.find((x) => x.rid === rid); if (!r) return;
@@ -661,7 +673,7 @@ async function sendRequest(pid) {
     subscribeClientPush();
     selected = []; photo = null; isRx = false; sentToast = true;
     render();
-  } catch (e) { toast("تعذّر الإرسال: " + (e.message || e)); }
+  } catch (e) { const m = String(e.message || e); toast(m.includes("controlled_drug") ? "⛔ هذا دواء مراقب ولا يمكن طلبه من التطبيق. راجع الصيدلية بالوصفة الطبية الأصلية." : "تعذّر الإرسال: " + m); }
   finally { window.__sending = false; }
 }
 
@@ -895,7 +907,7 @@ function forgetAdmin() { adminOk = false; adminCode = ""; allReqs = []; store.se
 const ageText = (r) => { const m = Math.max(0, Math.round((Date.now() - Date.parse(r.created)) / 60000)); return m < 60 ? "منذ " + m + " دقيقة" : m < 2880 ? "منذ " + Math.round(m / 60) + " ساعة" : "منذ " + Math.round(m / 1440) + " يوم"; };
 const isLate = (r) => r.status === "pending" && Date.now() - Date.parse(r.created) > 30 * 60000;
 const ADMIN_FILTERS = {
-  todo: ["تحتاج تواصل", (r) => r.follow === "new" && (r.help || r.flag || isLate(r) || ["confirmed", "unavailable"].includes(r.status))],
+  todo: ["تحتاج تواصل", (r) => r.follow === "new" && (r.unverified || r.help || r.flag || isLate(r) || ["confirmed", "unavailable"].includes(r.status))],
   help: ["🆘 طلبوا مساعدة", (r) => r.help && r.follow !== "done"],
   flag: ["⭐ مهمة", (r) => r.flag],
   confirmed: ["✅ مؤكدة", (r) => r.status === "confirmed" && r.follow !== "done"],
@@ -918,6 +930,7 @@ function adminCard(r) {
     <div class="meta">📍 ${esc(r.area || "—")} — ${esc(r.address || "")}</div>
     ${r.note ? `<div class="meta">📝 ${esc(r.note)}</div>` : ""}
     ${r.price ? `<div class="meta">💰 ${esc(r.price)} ج</div>` : ""}
+    ${r.unverified ? `<div class="note-box">⚠️ <b>الرقم غير مؤكد</b> — لم يصل الطلب للصيدلية.<button class="btn" onclick="sendOtp('${r.rid}')">🔐 أرسل رمز التحقق بواتساب</button></div>` : ""}
     ${r.anote ? `<div class="note-box">ملاحظة الإدارة: ${esc(r.anote)}</div>` : ""}
     <div class="time">${ageText(r)}${r.follow === "contacted" ? " • تم التواصل" : r.follow === "done" ? " • تم الحل" : ""}</div>
     ${num.length >= 9 ? `<div class="acts"><a class="go" href="https://wa.me/${num}?text=${msg}" target="_blank" rel="noopener">واتساب</a><a class="ok" href="tel:+${num}">📞 اتصال</a><a class="line" href="sms:+${num}?body=${msg}">رسالة SMS</a></div>` : ""}
@@ -929,6 +942,14 @@ function adminCard(r) {
     </div>
     ${r.follow !== "done" && ["pending", "unavailable"].includes(r.status) && others.length ? `<div class="acts">${others.map((o) => `<button class="price" onclick="forwardReq('${r.rid}','${esc(o.id)}')">↪ حوّل إلى ${esc({ p58: "د. مهاد", p55: "د. نهى عابدين", p59: "أم سلمة" }[o.id] || o.name)}</button>`).join("")}</div>` : ""}
   </div>`;
+}
+async function sendOtp(rid) {
+  const r = allReqs.find((x) => x.rid === rid);
+  try {
+    const code = await rpc("admin_get_otp", { p_code: adminCode, p_rid: rid });
+    const text = "مراكو برو: رمز التحقق الخاص بك هو " + code + "\nافتح التطبيق ← طلباتي واكتب الرمز. صالح لمدة 30 دقيقة.\nإذا لم تطلب دواءً فتجاهل هذه الرسالة ولا تشارك الرمز مع أحد.";
+    location.href = "https://wa.me/" + intlPhone(r.clientPhone) + "?text=" + encodeURIComponent(text);
+  } catch (e) { toast("تعذّر إنشاء الرمز: " + (e.message || e)); }
 }
 function drawAdminList() {
   const q = adminSearch.trim().toLowerCase();
