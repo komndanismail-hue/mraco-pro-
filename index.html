@@ -180,7 +180,29 @@ const sbPatch = (p, body) =>
 const mapReq = (r) => ({ rid: r.id, pharmacyId: r.pharmacy_id, drug: r.drug, note: r.note,
   address: r.address, area: r.area, photo: r.photo, isRx: r.is_rx,
   clientName: r.client_name, clientPhone: r.client_phone,
-  status: r.status, price: r.price, date: r.date, time: r.time });
+  status: r.status, price: r.price, date: r.date, time: r.time, phoneVerified: r.phone_verified });
+
+// ═══════════════ توثيق رقم الهاتف عبر واتساب ═══════════════
+// العميل يرسل رمزاً من رقمه إلى واتساب مراكو، والإدارة تطابق الرقم والرمز ثم تؤكد.
+// الطلبات من أرقام غير موثّقة لا تظهر للصيدليات حتى يتم التوثيق.
+const MRACO_WA = "201555683844";
+let phoneVerif = null; // { status: 'pending' | 'verified' | 'rejected', code }
+async function refreshPhoneVerif() {
+  if (!profile) return;
+  try { phoneVerif = await rpc("client_phone_status", { p_token: clientToken(), p_phone: profile.phone }); }
+  catch (e) { /* يعاد المحاولة في الدورة التالية */ }
+}
+function verifCard() {
+  if (!profile || !phoneVerif || phoneVerif.status === "verified") return "";
+  if (phoneVerif.status === "rejected") return `<div class="card" style="border:2px solid var(--coral,#E1483E)"><b>تعذّر توثيق هذا الرقم</b><div class="hint" style="text-align:right;margin:6px 0 0">لم تقبل الإدارة توثيق الرقم ${esc(profile.phone)}. تواصل معنا عبر واتساب إن كان رقمك فعلاً.</div><a class="btn" href="https://wa.me/${MRACO_WA}" target="_blank" rel="noopener">تواصل مع الإدارة</a></div>`;
+  const msg = encodeURIComponent("رمز توثيق مراكو برو: " + phoneVerif.code + "\nالاسم: " + (profile.name || ""));
+  return `<div class="card" style="border:2px solid var(--gold,#d9a441)">
+    <h2>🔐 وثّق رقمك لتصل طلباتك للصيدلية</h2>
+    <div class="hint" style="text-align:right;margin:0 0 8px">طلباتك محفوظة، لكنها لا تصل للصيدلية قبل التأكد أن الرقم ${esc(profile.phone)} رقمك أنت. أرسل الرمز التالي عبر واتساب <b>من هذا الرقم</b>:</div>
+    <div style="font-size:30px;font-weight:800;letter-spacing:6px;text-align:center;direction:ltr;margin:8px 0">${esc(phoneVerif.code)}</div>
+    <a class="btn" href="https://wa.me/${MRACO_WA}?text=${msg}" target="_blank" rel="noopener">إرسال الرمز عبر واتساب</a>
+    <div class="hint">بعد وصول رسالتك تؤكد الإدارة الرقم ويتحدّث الوضع هنا تلقائياً.</div></div>`;
+}
 
 // ═══════════════ البيانات الأولية (تُرفع للسحابة من لوحة الإدارة أول مرة) ═══════════════
 const SEED_PHARMACIES = [
@@ -346,7 +368,7 @@ if (pharmProfile && !pharmProfile.code) pharmProfile = null;
 let customLoc = null, area = "", drug = "", note = "", address = store.get("mraco-address", ""), photo = null, isRx = false;
 let selected = [], showAll = false, sentToast = false, deliveryOnly = false;
 let myRequests = [], incoming = [], unsubClient = null, unsubPharm = null;
-let adminOk = !!adminCode, apps = [], shifts = [], allReqs = [];
+let adminOk = !!adminCode, apps = [], shifts = [], allReqs = [], verifs = [];
 let basketOpen = false, basketUnseen = 0, sentTo = [];
 
 // ═══════════════ تحميل الصيدليات من السحابة ═══════════════
@@ -409,8 +431,10 @@ function renderClient() {
   if (!profile) { $("view").innerHTML = registerCard() + coverageList(); return; }
   const loc = userPoint(), name = userAreaName();
   const zone = name.startsWith("أم درمان") ? "omdurman" : (ZONES.find((z) => Object.keys(COVERAGE).some((id) => COVERAGE[id].zone === z.id && covers(id, name))) || {}).id;
+  const isVer = phoneVerif && phoneVerif.status === "verified";
   $("view").innerHTML = `
-    ${sentToast ? `<div class="card" style="border-color:var(--ok)"><b>✓ وصل طلبك للصيدلية</b><button class="btn" onclick="go('orders')">تابع طلبك</button></div>` : ""}
+    ${sentToast ? `<div class="card" style="border-color:var(--ok)"><b>${isVer ? "✓ وصل طلبك للصيدلية" : "✓ حُفظ طلبك — يصل للصيدلية بعد توثيق رقمك"}</b><button class="btn" onclick="go('orders')">تابع طلبك</button></div>` : ""}
+    <div id="verifbox">${verifCard()}</div>
     <div class="card">
       <h2>أهلاً ${esc(profile.name.split(" ")[0])}، أين أنت؟</h2>
       <div class="zones">${ZONES.map((z) => `<button class="zone ${zone === z.id ? "on" : ""}" onclick="pickZone('${z.id}')">${z.name}<small>متاحة الآن</small></button>`).join("")}</div>
@@ -459,6 +483,10 @@ function coverageList() { return pharmacyCards(null, ""); }
 // ═══════════════ طلباتي ═══════════════
 async function fetchClientRequests() {
   if (!profile) return;
+  if (!phoneVerif || phoneVerif.status !== "verified") {
+    await refreshPhoneVerif();
+    const vb = $("verifbox"); if (vb) vb.innerHTML = verifCard();
+  }
   try {
     const rows = await rpc("client_list_requests", { p_token: clientToken() });
     myRequests = rows.map((r) => ({ ...mapReq(r), created: r.created, help: r.help_requested }));
@@ -488,7 +516,7 @@ function renderBadge() {
 }
 function renderOrders() {
   if (!profile) { $("view").innerHTML = registerCard(); return; }
-  $("view").innerHTML = `<div class="card"><h2>🛍️ طلباتي</h2><div class="hint" style="text-align:right;margin:0">تتحدث الحالة تلقائياً.</div></div>
+  $("view").innerHTML = `<div id="verifbox">${verifCard()}</div><div class="card"><h2>🛍️ طلباتي</h2><div class="hint" style="text-align:right;margin:0">تتحدث الحالة تلقائياً.</div></div>
     ${myRequests.length === 0 ? `<div class="card empty"><div class="big">📦</div>لا توجد طلبات هنا بعد.<button class="btn" onclick="go('client')">اطلب دواءك</button></div>` : myRequests.map((r) => {
       const p = ALL.find((x) => x.id === r.pharmacyId), st = STATUS[r.status] || STATUS.pending;
       const stage = r.status === "pending" ? 1 : ["confirmed", "delivering"].includes(r.status) ? 3 : 2;
@@ -590,7 +618,7 @@ function registerClient() {
   const n = $("rn").value.trim(), p = normPhone($("rp").value);
   if (!n) { toast("أكمل الاسم"); return; }
   if (!p) { toast("أدخل رقم هاتفك الشخصي الصحيح (مثال: 09XXXXXXXX)\nيجب أن يكون الرقم رقمك أنت — سنتصل بك لتأكيد الطلب."); return; }
-  profile = { name: n, phone: p };
+  profile = { name: n, phone: p }; phoneVerif = null;
   store.set("mraco-profile", profile);
   askNotify();
   render();
@@ -669,6 +697,8 @@ async function sendRequest(pid) {
       invalid_phone: "رقم الهاتف غير صحيح. أدخل رقمك الشخصي بالصيغة 09XXXXXXXX.",
       phone_mismatch: "لا يمكن استخدام أكثر من رقمين مختلفين من نفس الجهاز. استخدم رقمك الشخصي.",
       too_many_requests: "عدد الطلبات كبير، حاول لاحقاً.",
+      phone_taken: "هذا الرقم موثّق على جهاز آخر. استخدم رقمك الشخصي أو تواصل مع الإدارة.",
+      device_blocked: "تعذّر إرسال الطلب من هذا الجهاز. تواصل مع الإدارة.",
     };
     const k = Object.keys(MSG).find((x) => m.includes(x));
     toast(k ? MSG[k] : "تعذّر الإرسال: " + m);
@@ -897,6 +927,7 @@ async function loadAdmin() {
     const data = await rpc("admin_overview", { p_code: adminCode });
     allReqs = data.requests.map((r) => ({ ...mapReq(r), created: r.created, help: r.help_requested, flag: r.admin_flag, follow: r.admin_status, anote: r.admin_note }));
     apps = data.applications.map((a) => ({ ...a, aid: a.id }));
+    try { verifs = await rpc("admin_list_verifications", { p_code: adminCode }); } catch (e2) { verifs = []; }
   } catch (e) {
     if (/bad_code/.test(e.message)) { forgetAdmin(); if (mode === "admin") render(); return; } // تغيّر الرمز
     if (mode === "admin") $("view").innerHTML = `<div class="offline">⚠️ تعذّر تحميل البيانات: ${esc(e.message || e)}</div><button class="btn" onclick="render()">إعادة المحاولة</button>`; return; }
@@ -931,7 +962,7 @@ function adminCard(r) {
   return `<div class="card req" ${r.help || r.flag ? 'style="border:2px solid var(--gold)"' : ""}>
     <div class="top"><div><div class="drug">${r.help ? "🆘 " : ""}💊 ${esc(r.drug)}${r.isRx ? " 🩺" : ""}</div><div class="meta">🏪 ${esc(p ? p.name : r.pharmacyId)}${p && p.hidden ? " <b>(غير متاحة)</b>" : ""}</div></div>
     <span class="badge" style="color:${st.color};background:${st.bg}">${st.label}</span></div>
-    <div class="meta">👤 ${esc(r.clientName || "عميل")} — <span dir="ltr">${esc(r.clientPhone || "")}</span></div>
+    <div class="meta">👤 ${esc(r.clientName || "عميل")} — <span dir="ltr">${esc(r.clientPhone || "")}</span> ${r.phoneVerified ? "✅ موثّق" : "⚠️ غير موثّق"}</div>
     <div class="meta">📍 ${esc(r.area || "—")} — ${esc(r.address || "")}</div>
     ${r.note ? `<div class="meta">📝 ${esc(r.note)}</div>` : ""}
     ${r.price ? `<div class="meta">💰 ${esc(r.price)} ج</div>` : ""}
@@ -971,6 +1002,14 @@ function drawAdmin() {
         return `<div class="shift"><span>${esc(p.name)}</span><b>ردّت على ${ans} من ${mine.length}</b></div>`; }).join("")}
       <button class="btn ghost" onclick="loadAdmin()">🔄 تحديث</button>
     </div>
+    <div class="card" ${verifs.length ? 'style="border:2px solid var(--gold)"' : ""}><h2>🔐 توثيق الأرقام (${verifs.length})</h2>
+      <div class="hint" style="text-align:right;margin:0 0 8px">أكّد الرقم فقط إذا وصلتك رسالة واتساب من نفس الرقم تحتوي نفس الرمز.</div>
+      ${verifs.length === 0 ? `<div class="hint">لا توجد أرقام بانتظار التوثيق.</div>` : verifs.map((v) => `<div class="req" style="padding:10px 0;border-bottom:1px solid var(--line)">
+        <div class="drug"><span dir="ltr">${esc(v.phone)}</span> — الرمز: <b dir="ltr">${esc(v.code)}</b></div>
+        <div class="meta">👤 ${esc(v.name || "—")}${v.replaces ? " • <b>⚠️ الرقم موثّق سابقاً على جهاز آخر وسيُنقل</b>" : ""}</div>
+        <div class="acts"><a class="go" href="https://wa.me/${esc(String(v.phone).replace(/\D/g, ""))}" target="_blank" rel="noopener">فتح محادثة واتساب</a>
+          <button class="ok" onclick="decideVerif('${esc(v.id)}',true)">✓ أكّد</button><button class="no" onclick="decideVerif('${esc(v.id)}',false)">✗ ارفض</button></div></div>`).join("")}
+    </div>
     <div class="sec"><h2>📞 مركز التواصل</h2></div>
     <input id="asearch" aria-label="بحث" placeholder="ابحث بالدواء أو الاسم أو الهاتف" value="${esc(adminSearch)}" oninput="adminSearch=this.value;drawAdminList()">
     <div class="filters">${Object.entries(ADMIN_FILTERS).map(([k, f]) => `<button class="${adminFilter === k ? "on" : ""}" onclick="adminFilter='${k}';drawAdmin()">${f[0]} (${allReqs.filter(f[1]).length})</button>`).join("")}</div>
@@ -999,6 +1038,15 @@ async function forwardReq(rid, pid) {
   if (!confirm("حوّل الطلب بعد موافقة المريض فقط، لأن بياناته ستصل إلى الصيدلية الجديدة. هل وافق؟")) return;
   try { await rpc("admin_forward_request", { p_code: adminCode, p_rid: rid, p_pharmacy: pid }); toast("✓ تم تحويل الطلب"); loadAdmin(); }
   catch (e) { toast("تعذّر التحويل: " + (e.message || e)); }
+}
+
+async function decideVerif(vid, ok) {
+  if (!ok && !confirm("رفض توثيق هذا الرقم؟")) return;
+  try {
+    if ((await rpc("admin_verify_phone", { p_code: adminCode, p_vid: vid, p_ok: ok })) !== true) throw new Error("لم يعد بانتظار القرار");
+    toast(ok ? "✓ تم توثيق الرقم وأُرسلت طلباته للصيدلية" : "تم رفض التوثيق");
+    loadAdmin();
+  } catch (e) { toast("تعذّر التنفيذ: " + (e.message || e)); }
 }
 
 async function decideApp(aid, ok) {
