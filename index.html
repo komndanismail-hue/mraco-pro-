@@ -185,7 +185,7 @@ const mapReq = (r) => ({ rid: r.id, pharmacyId: r.pharmacy_id, drug: r.drug, not
 // ═══════════════ توثيق رقم الهاتف عبر واتساب ═══════════════
 // العميل يرسل رمزاً من رقمه إلى واتساب مراكو، والإدارة تطابق الرقم والرمز ثم تؤكد.
 // الطلبات من أرقام غير موثّقة لا تظهر للصيدليات حتى يتم التوثيق.
-const MRACO_WA = "201555683844";
+const MRACO_WA = "249961819154";
 let phoneVerif = null; // { status: 'pending' | 'verified' | 'rejected', code }
 async function refreshPhoneVerif() {
   if (!profile) return;
