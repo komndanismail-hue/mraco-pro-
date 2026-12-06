@@ -587,8 +587,9 @@ function checkDoses() {
 }
 
 function registerClient() {
-  const n = $("rn").value.trim(), p = $("rp").value.trim();
-  if (!n || p.length < 9) { toast("أكمل الاسم ورقم الهاتف"); return; }
+  const n = $("rn").value.trim(), p = normPhone($("rp").value);
+  if (!n) { toast("أكمل الاسم"); return; }
+  if (!p) { toast("أدخل رقم هاتفك الشخصي الصحيح (مثال: 09XXXXXXXX)\nيجب أن يكون الرقم رقمك أنت — سنتصل بك لتأكيد الطلب."); return; }
   profile = { name: n, phone: p };
   store.set("mraco-profile", profile);
   askNotify();
@@ -661,7 +662,17 @@ async function sendRequest(pid) {
     subscribeClientPush();
     selected = []; photo = null; isRx = false; sentToast = true;
     render();
-  } catch (e) { toast("تعذّر الإرسال: " + (e.message || e)); }
+  } catch (e) {
+    const m = String((e && e.message) || e);
+    const MSG = {
+      controlled_drug: "عذراً، لا نستقبل طلبات الأدوية المخدرة أو المراقبة عبر التطبيق. يُصرف هذا النوع من الأدوية بوصفة طبية رسمية مباشرة من الصيدلية.",
+      invalid_phone: "رقم الهاتف غير صحيح. أدخل رقمك الشخصي بالصيغة 09XXXXXXXX.",
+      phone_mismatch: "لا يمكن استخدام أكثر من رقمين مختلفين من نفس الجهاز. استخدم رقمك الشخصي.",
+      too_many_requests: "عدد الطلبات كبير، حاول لاحقاً.",
+    };
+    const k = Object.keys(MSG).find((x) => m.includes(x));
+    toast(k ? MSG[k] : "تعذّر الإرسال: " + m);
+  }
   finally { window.__sending = false; }
 }
 
@@ -903,6 +914,12 @@ const ADMIN_FILTERS = {
   done: ["تم الحل", (r) => r.follow === "done"],
   all: ["الكل", () => true],
 };
+// يوحّد الرقم إلى 0XXXXXXXXX ويرجع "" إذا لم يكن رقماً سودانياً صحيحاً
+function normPhone(v) {
+  let d = String(v || "").replace(/\D/g, "").replace(/^00/, "");
+  if (/^249\d{9}$/.test(d)) d = "0" + d.slice(3);
+  return /^0[19]\d{8}$/.test(d) ? d : "";
+}
 function intlPhone(p) {
   const d = String(p || "").replace(/\D/g, "").replace(/^00/, "");
   return d.length === 10 && d.startsWith("0") ? "249" + d.slice(1) : d;
